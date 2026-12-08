@@ -89,6 +89,10 @@
   .btn:hover{ background:#d1551f; border-color:#d1551f; transform:translateY(-2px); }
   .btn.ghost{ background:#fff; color:var(--dark); border-color:var(--border); box-shadow:0 10px 22px rgba(2,20,26,0.06); }
   .btn.ghost:hover{ background:var(--bg); border-color:var(--main); color:var(--main); }
+  .quick-info{ list-style:none; padding:0; margin:-16px 0 32px; display:grid; gap:8px; max-width:520px; }
+  .quick-info li{ display:flex; gap:10px; font-size:14px; color:var(--ink); line-height:1.6; }
+  .quick-info li b{ flex-shrink:0; min-width:5.5em; color:var(--dark); font-weight:700; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:12px; }
 
   section{ padding:96px 0; position:relative; }
   section.alt{ background:#fff; }
@@ -222,11 +226,19 @@
         <h1>時間が残る空間を、<br>撮影とイベントの場に。</h1>
         <p class="sub">古民家レンタルスペース「源氏車」</p>
         <p class="lead">築50年の古民家を少しずつ再生し、母屋・離れ・納屋を撮影・イベント・ワークショップの場としてお貸ししています。茨城県稲敷市、敷地約200坪。古いものを壊すのではなく、価値を再発見して未来につなげる場所です。</p>
+        <ul class="quick-info">
+          <li><b>所在地</b><span>茨城県稲敷市（JR龍ケ崎市駅から車で約20分）</span></li>
+          <li><b>広さ・定員</b><span>貸出面積280㎡／30名収容（着席25名）</span></li>
+          <li><b>料金・予約</b><span>スペースマーケットで空き状況・料金を確認し、そのままご予約いただけます</span></li>
+        </ul>
       </div>
+      <div class="hero-actions">
       <a class="btn" href="https://www.spacemarket.com/spaces/xd_2_pdjh5yruw5q/" target="_blank" rel="noopener">
         <svg class="ic" width="18" height="18" viewBox="0 0 24 24" style="fill:none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>
         空き状況・ご予約を見る
       </a>
+      <a class="btn ghost" href="#space">施設・アクセスを見る</a>
+      </div>
     </div>
     <div class="hero-visual">
       <div class="card">
@@ -236,7 +248,7 @@
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="space">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Space</p>
