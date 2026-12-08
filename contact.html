@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ｜株式会社RIGEL</title>
+<meta name="description" content="株式会社RIGELへのお問い合わせページです。FA設備設計・画像処理システム（RPV200）・3D治具設計・リバースエンジニアリング製作・古民家スペース・飲食業界向けIoTについて、お気軽にご相談ください。">
+<link rel="icon" href="assets/rigel-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --main:#026881; --dark:#014B5D; --deep:#052E38; --light:#74ACBA; --bg:#F7F6F3;
+    --ink:#17181A; --sub:#6B6E73; --border:#E3E1DB; --accent:#E8622C;
+    --edu:#2F80ED; --edu-dark:#1B5FC4;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:"Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; color:var(--ink); background:var(--bg); line-height:1.9; font-weight:400; overflow-x:hidden; }
+  a{ color:inherit; } img{ max-width:100%; display:block; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; position:relative; }
+  svg{ display:block; } .ic{ width:26px; height:26px; }
+
+  header{ position:sticky; top:0; z-index:100; background:rgba(247,246,243,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .header-row{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand{ display:flex; align-items:center; }
+  .brand img.logo-mark{ height:28px; width:auto; }
+
+  nav.main-nav{ display:flex; align-items:center; gap:4px; }
+  .nav-tab{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:8px 13px; border-radius:12px; text-decoration:none; color:var(--sub);
+    font-size:10.5px; font-weight:600; min-width:60px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-tab svg{ width:19px; height:19px; fill:var(--edu); }
+  .nav-tab:hover{ background:#F2F7FC; color:var(--ink); }
+  .nav-tab.active{ background:#EEF4FC; color:var(--edu); }
+  .nav-sep{ width:1px; height:26px; background:var(--border); margin:0 6px; }
+  nav.main-nav a.plain{ font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; padding:6px 4px; }
+  nav.main-nav a.plain:hover{ color:var(--main); }
+  nav.main-nav a.nav-cta{ background:var(--main); color:#fff; padding:10px 20px; border-radius:999px; font-weight:700; font-size:14px; text-decoration:none; margin-left:4px; }
+  nav.main-nav a.nav-cta:hover{ background:var(--dark); }
+
+  .tab-scroll{ display:none; }
+  @media (max-width:1000px){
+    nav.main-nav .nav-tab, nav.main-nav .nav-sep{ display:none; }
+    .tab-scroll{ display:flex; gap:8px; overflow-x:auto; padding:10px 20px 12px; border-top:1px solid var(--border); -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .tab-scroll::-webkit-scrollbar{ display:none; }
+    .tab-chip{ flex-shrink:0; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:#F2F7FC; color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:600; white-space:nowrap; }
+    .tab-chip svg{ width:15px; height:15px; fill:var(--edu); }
+    .tab-chip.active{ background:var(--edu); color:#fff; }
+    .tab-chip.active svg{ fill:#fff; }
+  }
+  @media (max-width:520px){
+    nav.main-nav a.plain{ display:none; }
+    nav.main-nav a.nav-cta{ padding:8px 14px; font-size:12px; }
+  }
+
+  /* ページ見出し */
+  .page-head{ padding:72px 0 44px; background:var(--bg); }
+  .page-head .wrap{ max-width:820px; }
+  .page-head .tagline{ font-size:13px; font-weight:700; letter-spacing:0.2em; color:var(--main); text-transform:uppercase; margin-bottom:14px; }
+  .page-head h1{ font-size:clamp(26px, 3.4vw, 38px); font-weight:900; color:var(--dark); margin:0 0 18px; line-height:1.5; }
+  .page-head p{ font-size:15px; color:var(--sub); }
+  .page-head .updated{ margin-top:22px; font-size:12.5px; color:var(--sub); }
+
+  /* 本文 */
+  .policy{ padding:0 0 96px; background:var(--bg); }
+  .policy .wrap{ max-width:820px; }
+  .policy-body{ background:#fff; border:1px solid var(--border); border-radius:24px; padding:48px 52px; box-shadow:0 12px 26px rgba(2,20,26,0.05); }
+  @media (max-width:640px){ .policy-body{ padding:32px 24px; } }
+  .policy-intro{ font-size:14.5px; color:var(--sub); padding-bottom:30px; border-bottom:1px solid var(--border); }
+  .policy h2{ font-size:17px; font-weight:700; color:var(--dark); margin:38px 0 14px; padding-left:14px; border-left:4px solid var(--edu); }
+  .policy p{ font-size:14px; color:var(--sub); margin-bottom:14px; }
+  .policy ul{ list-style:none; margin:0 0 16px; }
+  .policy li{ font-size:14px; color:var(--sub); padding:6px 0 6px 20px; position:relative; }
+  .policy ul li::before{ content:""; position:absolute; left:2px; top:16px; width:6px; height:6px; border-radius:50%; background:var(--edu); }
+  .policy ol{ margin:0 0 16px 22px; }
+  .policy ol li{ list-style:decimal; padding:6px 0 6px 4px; }
+  .policy .purpose-box{ background:#F2F7FC; border:1px solid var(--border); border-radius:16px; padding:22px 28px; margin:18px 0; }
+  .policy .purpose-box li::before{ background:var(--accent); }
+  .policy .contact-box{ background:#F2F7FC; border:1px solid var(--border); border-radius:16px; padding:22px 28px; margin-top:18px; }
+  .policy .contact-box p{ margin-bottom:6px; font-size:13.5px; }
+  .policy .contact-box p:last-child{ margin-bottom:0; }
+  .policy .contact-box a{ color:var(--main); font-weight:700; }
+  .policy .back-link{ display:inline-flex; align-items:center; gap:8px; margin-top:38px; font-size:13.5px; font-weight:700; color:var(--main); text-decoration:none; }
+  .policy .back-link:hover{ text-decoration:underline; }
+
+  /* お問い合わせフォーム */
+  .form-sec{ padding:0 0 96px; background:var(--bg); }
+  .form-sec .wrap{ max-width:820px; }
+  .form-body{ background:#fff; border:1px solid var(--border); border-radius:24px; padding:44px 52px; box-shadow:0 12px 26px rgba(2,20,26,0.05); }
+  @media (max-width:640px){ .form-body{ padding:30px 22px; } }
+  .howto{ background:#F2F7FC; border:1px solid var(--border); border-radius:16px; padding:18px 22px; font-size:13.5px; color:var(--ink); margin-bottom:30px; }
+  .howto ol{ margin:6px 0 0 20px; } .howto li{ padding:2px 0; }
+  .field{ margin-bottom:22px; }
+  .field label, .field .lbl{ display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+  .req, .opt{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; line-height:1.6; }
+  .req{ background:#C7461B; color:#fff; } .opt{ background:#ECEBE6; color:#555; }
+  .field input[type=text], .field input[type=tel], .field select, .field textarea{
+    width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff;
+    border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; line-height:1.6;
+  }
+  .field textarea{ min-height:180px; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--main); box-shadow:0 0 0 3px rgba(2,104,129,0.15); }
+  .field .hint{ font-size:12.5px; color:var(--sub); margin-top:6px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  @media (max-width:640px){ .grid-2{ grid-template-columns:1fr; } }
+  .sub-title{ font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--sub); margin:8px 0 14px; padding-top:22px; border-top:1px dashed var(--border); }
+  .agree{ display:flex; align-items:flex-start; gap:10px; font-size:14px; margin:8px 0 26px; }
+  .agree input{ width:20px; height:20px; margin-top:4px; flex-shrink:0; accent-color:var(--main); }
+  .agree a{ color:var(--main); font-weight:700; }
+  .submit{ display:flex; width:100%; justify-content:center; align-items:center; gap:8px; padding:17px 24px; background:#C7461B; color:#fff; border:none; border-radius:999px; font:inherit; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 12px 26px rgba(199,70,27,0.28); }
+  .submit:hover{ background:#B93D16; }
+  .err{ color:#B42318; font-size:13px; margin-top:6px; display:none; }
+  .field.invalid .err{ display:block; }
+  .field.invalid input, .field.invalid select, .field.invalid textarea{ border-color:#B42318; }
+  .fallback{ margin-top:30px; border:1px solid var(--border); border-radius:16px; padding:22px 24px; background:var(--bg); }
+  .fallback h2{ font-size:15px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+  .fallback p{ font-size:13.5px; color:var(--sub); margin-bottom:12px; }
+  .fallback .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .fallback .addr{ font-weight:700; color:var(--ink); font-size:15px; }
+  .copy-btn{ font:inherit; font-size:13px; font-weight:700; color:var(--main); background:#fff; border:1.5px solid var(--main); border-radius:999px; padding:7px 16px; cursor:pointer; }
+  .copy-btn:hover{ background:#F2F7FC; }
+  .copy-msg{ font-size:12.5px; color:#1A7F37; min-height:1.4em; margin-top:8px; }
+
+  footer{ padding:44px 0; text-align:center; background:#fff; border-top:1px solid var(--border); }
+  footer img.logo-mark{ height:22px; width:auto; margin:0 auto 16px; opacity:0.85; }
+  footer p{ font-size:12.5px; color:var(--sub); }
+  footer .foot-links{ margin-bottom:10px; }
+  footer .foot-links a{ color:var(--sub); text-decoration:none; }
+  footer .foot-links a:hover{ color:var(--main); text-decoration:underline; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1WZV2F36X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1WZV2F36X');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL"></a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>
+        <span>ホーム</span>
+      </a>
+      <a href="fa.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>
+        <span>FA設備</span>
+      </a>
+      <a href="rpv200.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>
+        <span>画像処理システム</span>
+      </a>
+      <a href="jig.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>
+        <span>3D治具設計</span>
+      </a>
+      <a href="restore.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>
+        <span>リバース製作</span>
+      </a>
+      <a href="kominka.html" class="nav-tab">
+        <svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>
+        <span>古民家スペース</span>
+      </a>
+      <a href="food.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>
+        <span>飲食業界向け</span>
+      </a>
+      <span class="nav-sep"></span>
+      <a href="index.html#company" class="plain">会社概要</a>
+      <a class="nav-cta" href="contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="tab-scroll">
+    <a href="index.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>ホーム</a>
+    <a href="fa.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>FA設備</a>
+    <a href="rpv200.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>画像処理システム</a>
+    <a href="jig.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>3D治具設計</a>
+    <a href="restore.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>リバース製作</a>
+    <a href="kominka.html" class="tab-chip"><svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>古民家スペース</a>
+    <a href="food.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>飲食業界向け</a>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="tagline">Contact</p>
+    <h1>お問い合わせ</h1>
+    <p>ご相談・お見積り・資料請求など、お気軽にお問い合わせください。お問い合わせから3営業日以内にご回答いたします。</p>
+  </div>
+</section>
+
+<section class="form-sec">
+  <div class="wrap">
+    <div class="form-body">
+      <div class="howto">
+        <strong>送信の流れ</strong>
+        <ol>
+          <li>下のフォームにご入力ください。</li>
+          <li>「メールを作成する」を押すと、お使いのメールソフトが開き、入力内容が入ったメールが作成されます。</li>
+          <li>内容をご確認のうえ、そのまま送信してください。</li>
+        </ol>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <div class="field" data-required>
+          <label for="f-topic">ご相談対象 <span class="req">必須</span></label>
+          <select id="f-topic" name="topic">
+            <option value="">選択してください</option>
+            <option value="fa">FA設備設計</option>
+            <option value="rpv200">画像処理システム（RPV200・ロボット搭載型）</option>
+            <option value="jig">3D治具設計</option>
+            <option value="restore">リバースエンジニアリング製作</option>
+            <option value="kominka">古民家スペース（源氏車）</option>
+            <option value="food">飲食業界向けIoT</option>
+            <option value="other">その他・会社について</option>
+          </select>
+          <p class="err">ご相談対象を選択してください。</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" data-required>
+            <label for="f-name">お名前 <span class="req">必須</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name">
+            <p class="err">お名前を入力してください。</p>
+          </div>
+          <div class="field">
+            <label for="f-company">貴社名・団体名 <span class="opt">任意</span></label>
+            <input type="text" id="f-company" name="company" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-tel">電話番号 <span class="opt">任意</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel">
+          <p class="hint">返信はメールで差し上げます。お電話でのご連絡をご希望の場合はご記入ください。</p>
+        </div>
+
+        <div class="field" data-required>
+          <label for="f-body">ご相談内容 <span class="req">必須</span></label>
+          <textarea id="f-body" name="body" placeholder="ご相談の内容をご記入ください。"></textarea>
+          <p class="err">ご相談内容を入力してください。</p>
+        </div>
+
+        <p class="sub-title">分かる範囲でご記入ください（任意）</p>
+        <div class="field" id="row-drawing">
+          <label for="f-drawing">図面・現物の有無 <span class="opt">任意</span></label>
+          <select id="f-drawing" name="drawing">
+            <option value="">選択してください</option>
+            <option>図面あり</option>
+            <option>現物のみあり（図面なし）</option>
+            <option>図面・現物ともにあり</option>
+            <option>どちらもなし</option>
+            <option>該当しない</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-due" id="lbl-due">希望納期・時期 <span class="opt">任意</span></label>
+            <input type="text" id="f-due" name="due" placeholder="例：2027年3月ごろ">
+          </div>
+          <div class="field">
+            <label for="f-budget">ご予算感 <span class="opt">任意</span></label>
+            <input type="text" id="f-budget" name="budget" placeholder="例：100万円前後">
+          </div>
+        </div>
+
+        <label class="agree" id="agree-wrap"><input type="checkbox" id="f-agree"><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します <span class="req">必須</span></span></label>
+        <p class="err" id="agree-err" style="margin:-18px 0 18px;">個人情報の取扱いへの同意が必要です。</p>
+
+        <button type="submit" class="submit">メールを作成する</button>
+      </form>
+
+      <div class="fallback">
+        <h2>メールソフトが開かない場合</h2>
+        <p>Gmailなどをブラウザでお使いの場合は、メールソフトが開かないことがあります。その場合は、下のボタンで宛先と入力内容をコピーし、お使いのメールに貼り付けて送信してください。</p>
+        <div class="row">
+          <span class="addr">info@rigel-works.com</span>
+          <button type="button" class="copy-btn" id="copy-addr">宛先をコピー</button>
+          <button type="button" class="copy-btn" id="copy-body">入力内容をコピー</button>
+        </div>
+        <p class="copy-msg" id="copy-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var TO='info@rigel-works.com';
+  var form=document.getElementById('contact-form');
+  var $=function(id){return document.getElementById(id);};
+  var topic=$('f-topic');
+  var hints={
+    fa:'例：自動化したい工程、現在の課題、設備の規模など',
+    rpv200:'例：検査したいワーク（大きさ・材質）、見つけたい不良の種類、現在の検査方法、1日の検査数など',
+    jig:'例：治具の用途、対象ワーク、既存図面の有無、使用CADなど',
+    restore:'例：対象の部品・機械、数量、材質、現物の状態など',
+    kominka:'例：ご利用目的（撮影・イベント等）、人数、ご利用希望日など',
+    food:'例：店舗の業態、実現したい演出、設置場所など',
+    other:'ご相談の内容をご記入ください。'
+  };
+  function noDrawing(v){return v==='kominka'||v==='food';}
+  function onTopic(){
+    var v=topic.value;
+    $('f-body').placeholder=hints[v]||'ご相談の内容をご記入ください。';
+    $('row-drawing').style.display=noDrawing(v)?'none':'';
+    $('lbl-due').firstChild.nodeValue=(v==='kominka'?'ご利用希望日 ':'希望納期・時期 ');
+  }
+  try{
+    var t=new URLSearchParams(location.search).get('type');
+    if(t&&hints[t]) topic.value=t;
+  }catch(e){}
+  topic.addEventListener('change',onTopic); onTopic();
+
+  function val(id){return ($(id).value||'').trim();}
+  function validate(){
+    var ok=true;
+    form.querySelectorAll('[data-required]').forEach(function(f){
+      var el=f.querySelector('input,select,textarea');
+      var bad=!(el.value||'').trim();
+      f.classList.toggle('invalid',bad); if(bad&&ok){el.focus();} if(bad) ok=false;
+    });
+    var ag=$('f-agree').checked; $('agree-err').style.display=ag?'none':'block'; if(!ag) ok=false;
+    return ok;
+  }
+  function build(){
+    var tLabel=topic.options[topic.selectedIndex].text;
+    var who=val('f-company')||val('f-name');
+    var subject='【ホームページからのお問い合わせ】'+tLabel+'／'+who;
+    var L=['株式会社RIGEL 御中','','ホームページのお問い合わせフォームより送信します。','',
+      '■ご相談対象：'+tLabel,'■お名前：'+val('f-name')];
+    if(val('f-company')) L.push('■貴社名・団体名：'+val('f-company'));
+    if(val('f-tel')) L.push('■電話番号：'+val('f-tel'));
+    if(!noDrawing(topic.value)&&val('f-drawing')) L.push('■図面・現物の有無：'+val('f-drawing'));
+    if(val('f-due')) L.push('■'+(topic.value==='kominka'?'ご利用希望日':'希望納期・時期')+'：'+val('f-due'));
+    if(val('f-budget')) L.push('■ご予算感：'+val('f-budget'));
+    L.push('','■ご相談内容：',val('f-body'));
+    return {subject:subject, body:L.join('\n')};
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validate()) return;
+    var m=build();
+    try{ if(typeof gtag==='function') gtag('event','generate_lead',{method:'mailto',topic:topic.value}); }catch(err){}
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body.replace(/\n/g,'\r\n'));
+    $('copy-msg').textContent='メールソフトが開かない場合は、上の「宛先をコピー」「入力内容をコピー」をご利用ください。';
+  });
+  form.addEventListener('input',function(e){
+    var f=e.target.closest('[data-required]'); if(f&&(e.target.value||'').trim()) f.classList.remove('invalid');
+    if(e.target.id==='f-agree'&&e.target.checked) $('agree-err').style.display='none';
+  });
+  form.addEventListener('change',function(e){ if(e.target.id==='f-agree'&&e.target.checked) $('agree-err').style.display='none'; var f=e.target.closest('[data-required]'); if(f&&(e.target.value||'').trim()) f.classList.remove('invalid'); });
+  function copy(text,msg){
+    function done(){ $('copy-msg').textContent=msg; }
+    function legacy(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){ $('copy-msg').textContent='コピーできませんでした。お手数ですが手動でコピーしてください。'; } document.body.removeChild(ta); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(done,legacy); } else legacy();
+  }
+  $('copy-addr').addEventListener('click',function(){ copy(TO,'宛先（'+TO+'）をコピーしました。'); });
+  $('copy-body').addEventListener('click',function(){
+    if(!validate()){ $('copy-msg').textContent='必須項目をご入力ください。'; return; }
+    var m=build(); copy('件名：'+m.subject+'\n\n'+m.body,'件名と本文をコピーしました。メールに貼り付けて送信してください。');
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL">
+    <p class="foot-links"><a href="privacy.html">個人情報の取扱いについて</a></p>
+    <p>&copy; 2026 株式会社RIGEL All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
