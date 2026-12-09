@@ -331,6 +331,13 @@
   .message-panel .msg-body p{ font-size:15.5px; line-height:2.05; color:var(--ink); margin:0 0 1.4em; text-align:justify; }
   .message-panel .msg-sign{ margin:36px 0 0; text-align:right; font-size:14px; color:var(--sub); line-height:1.8; }
   .message-panel .msg-sign strong{ display:block; font-size:20px; color:var(--dark); letter-spacing:0.12em; }
+  /* 社名の由来 */
+  .origin-panel{ margin-bottom:28px; padding:44px 64px; background:linear-gradient(160deg, #fff, #F2F7F8); }
+  @media (max-width:640px){ .origin-panel{ padding:30px 22px; } }
+  .origin-panel h3{ font-size:clamp(18px, 2.2vw, 22px); font-weight:900; color:var(--dark); margin:0 0 18px; display:flex; align-items:center; gap:12px; }
+  .origin-panel h3::before{ content:""; width:12px; height:12px; border-radius:50%; background:#9CC8FF; box-shadow:0 0 0 4px rgba(156,200,255,0.35), 0 0 14px 4px rgba(120,170,255,0.55); flex-shrink:0; }
+  .origin-panel p{ font-size:15.5px; line-height:2.05; color:var(--ink); margin:0 0 1em; text-align:justify; }
+  .origin-panel p:last-child{ margin-bottom:0; }
   table.company{ width:100%; border-collapse:collapse; }
   table.company th, table.company td{
     text-align:left; padding:16px 0; border-bottom:1px solid var(--border);
@@ -731,6 +738,12 @@ table.company td,
         <p>一度決めたことは最後までやり抜く粘り強さと、どんな状況も次の一手に変える柔軟さで、貴社のものづくりと未来を力強く支えてまいります。</p>
       </div>
       <p class="msg-sign">株式会社RIGEL 代表取締役<strong>佐藤 貴久</strong></p>
+    </div>
+
+    <div class="company-panel origin-panel" id="origin">
+      <h3>社名の由来 ― RIGEL（リゲル）</h3>
+      <p>冬の夜空の主役、オリオン座。その右下で青白く輝く一等星がリゲルです。左上で赤く輝くベテルギウスと対角線上に並び、色も性質も対照的な星として知られています。</p>
+      <p>リゲルは、高温で太陽をはるかに上回る質量を持つ「青色超巨星」。全天で7番目に明るい恒星で、地球から約860光年も離れていながら一等星として輝くのは、それだけ桁外れの光を放っているからです。</p>
     </div>
 
     <div class="company-panel">
