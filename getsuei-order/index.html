@@ -221,7 +221,7 @@ function render(){
     <div class="seats"><span>${g.seats.map(x=>x+1).join('・')}番（${g.seats.length}名）</span><button id="chg">席移動</button></div>
     <div class="list">${rows.length?rows.map(([i,q])=>{const sv=(g.sv||{})[i]||0,fin=sv>=q;return `<div class="row${fin?' fin':''}"><div style="grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div class="n">${esc(S.menu[i].n)}</div><div class="p">${yen(S.menu[i].p)} × ${q}</div></div><button class="sv${fin?' fin':''}" data-sv="${i}" style="width:100%">${fin?'✓ 提供済':`提供 ${sv}/${q}`}</button><div class="q"><button class="sm" data-d="${i}">−</button><b>${q}</b><button class="sm" data-a="${i}">＋</button></div></div>`}).join(''):'<div class="empty">メニューをタップすると<br>ここに追加されます</div>'}</div>
     <div class="tot"><span>合計（税込）</span><b>${yen(s)}</b></div>
-    <button class="pay" id="pay">${armed?'もう一度タップで席を空ける':s?'会計する':'注文なしで席を空ける'}</button>
+    <button class="pay" id="pay"${rest(g)?' disabled':''}>${rest(g)?`未提供が${rest(g)}品あります`:armed?'もう一度タップで席を空ける':s?'会計する':'注文なしで席を空ける'}</button>
     <div class="sub"><button id="undo"${hist.length?'':' disabled'}>1つ戻す</button><button id="dayReset">売上リセット</button></div>`;
   }else{
     h=`<h3>お客さん未選択</h3><div class="empty">「＋ 来店」を押して<br>座った席をタップしてください。<br><br>来店中のお客さんは、<br>色のついた席をタップで選べます。</div>
@@ -259,6 +259,7 @@ document.addEventListener('click',e=>{
     pick=null;save();render()}
   else if(b.id==='pay'){
     const g=G(cur);
+    if(rest(g))return;
     if(sum(g)){disarm();pay={l:cur,amt:''};render();return}
     if(!armed){armed=true;armT=setTimeout(()=>{armed=false;render()},4000);render();return}
     disarm();S.groups=S.groups.filter(x=>x!==g);hist=hist.filter(h=>h[0]!==cur);cur=null;save();render()}
