@@ -49,10 +49,10 @@ html,body,button,input,select,label{touch-action:manipulation}
 .grp{display:grid;gap:8px;grid-auto-rows:minmax(68px,1fr)}
 .g6{grid-template-columns:repeat(3,minmax(0,1fr));flex:2}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;padding-top:16px;border-top:2px dashed var(--line)}
-.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:44px;gap:6px;flex:none}
-.g5 .t{flex-direction:row!important;gap:3px;justify-content:center!important;align-items:baseline!important;padding:0 2px!important;border-width:2px!important;border-radius:10px!important}
-.g5 .t{white-space:nowrap;overflow:hidden}.g5 .t b{font-size:18px!important;letter-spacing:-.03em}.g5 .t span{font-size:12px!important}
-.g5 .t .mi{font-size:10px;padding:0 2px;margin-left:1px;border-width:1.5px}.g5 .t span{letter-spacing:-.04em}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:86px;gap:6px;flex:none}
+.g5 .t{flex-direction:column!important;gap:2px;justify-content:center!important;align-items:center!important;padding:0 2px!important;border-width:2px!important;border-radius:10px!important}
+.g5 .t{white-space:nowrap;overflow:hidden}.g5 .t b{font-size:24px!important;letter-spacing:-.03em}.g5 .t span{font-size:14px!important;font-weight:700}
+.g5 .t .mi{font-size:12px;padding:0 3px;margin-left:2px;border-width:1.5px}.g5 .t span{letter-spacing:-.04em}
 .tables .grp+.grp{margin-top:-4px}
 .pb{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:12px;border-radius:14px;background:var(--pan);border:2px solid var(--red)}
 .pbt{font-size:16px}.pbt b{font-size:20px;color:var(--red)}
@@ -119,7 +119,6 @@ input{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);bord
 @media(min-width:901px){body{display:flex;flex-direction:column}main{flex:1;min-height:0}main>section{min-height:0}.menu{overflow:hidden}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.ord{grid-column:1/-1}}
 @media(max-width:560px){main{grid-template-columns:minmax(0,1fr)}.t{min-height:56px;padding:6px}.cgi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1110px){.g5 .t.has span{font-size:0!important}.g5 .t.has span .mi{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.m{transition:none}}
 </style>
 
