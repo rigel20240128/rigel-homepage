@@ -41,7 +41,7 @@ h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
 html,body,button,input,select,label{touch-action:manipulation}
 .gl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--gold)}
 .gl h4{margin:0 0 2px;font-size:14px;color:var(--sub)}
-.gi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:2px solid var(--line);padding:6px 12px;text-align:left;min-height:52px}
+.gi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:2px solid var(--line);padding:4px 10px;text-align:left;min-height:50px;flex:none}
 .gi.sel{border-color:var(--ink)}
 .gi i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
 .gi small{display:block;color:var(--sub);font-size:13px}.gi em{font-style:normal;color:var(--red);font-weight:700;font-size:13px;display:block}
@@ -49,7 +49,11 @@ html,body,button,input,select,label{touch-action:manipulation}
 .grp{display:grid;gap:8px;grid-auto-rows:minmax(68px,1fr)}
 .g6{grid-template-columns:repeat(3,minmax(0,1fr));flex:2}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;padding-top:16px;border-top:2px dashed var(--line)}
-.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:74px;gap:8px;flex:none}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:44px;gap:6px;flex:none}
+.g5 .t{flex-direction:row!important;gap:3px;justify-content:center!important;align-items:baseline!important;padding:0 2px!important;border-width:2px!important;border-radius:10px!important}
+.g5 .t{white-space:nowrap;overflow:hidden}.g5 .t b{font-size:18px!important;letter-spacing:-.03em}.g5 .t span{font-size:12px!important}
+.g5 .t .mi{font-size:11px;padding:0 3px;margin-left:2px}
+.tables .grp+.grp{margin-top:-4px}
 .pb{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:12px;border-radius:14px;background:var(--pan);border:2px solid var(--red)}
 .pbt{font-size:16px}.pbt b{font-size:20px;color:var(--red)}
 .pb .sub button{min-height:56px;font-size:18px}
