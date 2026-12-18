@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hb{background:transparent;border:1px solid var(--gold);color:var(--ai);padding:0 16px}
-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,1.5fr);gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) minmax(0,1.4fr);gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 section{display:flex;flex-direction:column}
 h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
 .newg{background:var(--ai);color:#fff;font-size:15px;font-weight:900;min-height:48px;margin-bottom:8px;padding:0 6px}
@@ -52,7 +52,7 @@ html,body,button,input,select,label{touch-action:manipulation}
 .g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:44px;gap:6px;flex:none}
 .g5 .t{flex-direction:row!important;gap:3px;justify-content:center!important;align-items:baseline!important;padding:0 2px!important;border-width:2px!important;border-radius:10px!important}
 .g5 .t{white-space:nowrap;overflow:hidden}.g5 .t b{font-size:18px!important;letter-spacing:-.03em}.g5 .t span{font-size:12px!important}
-.g5 .t .mi{font-size:11px;padding:0 3px;margin-left:2px}
+.g5 .t .mi{font-size:10px;padding:0 2px;margin-left:1px;border-width:1.5px}.g5 .t span{letter-spacing:-.04em}
 .tables .grp+.grp{margin-top:-4px}
 .pb{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:12px;border-radius:14px;background:var(--pan);border:2px solid var(--red)}
 .pbt{font-size:16px}.pbt b{font-size:20px;color:var(--red)}
@@ -90,7 +90,7 @@ html,body,button,input,select,label{touch-action:manipulation}
 .st{display:flex;gap:8px;margin:4px 0 6px}.st span{flex:1;text-align:center;border-radius:10px;padding:6px 4px;font-weight:900;font-size:15px}
 .st .a{background:var(--red);color:#fff}.st .z{background:var(--bg);color:var(--sub)}
 .mi{position:static;display:inline-block;margin-left:4px;vertical-align:1px;font-style:normal;background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:0 5px;font-size:13px;font-weight:900;line-height:1.4}
-@media(min-width:901px){.cgi{gap:6px}.m{padding:6px 8px}.m b{font-size:13.5px!important}.m span{font-size:12.5px!important}.cgi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.mz{border:1px dashed var(--line);border-radius:12px;opacity:.5}[hidden]{display:none!important}.m{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px;padding:0 8px 0 10px!important;white-space:nowrap;overflow:hidden}.m b{font-size:clamp(11px,1.17vw,13px)!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.04em}.m span{font-size:11.5px!important}.m i{top:auto!important;bottom:3px!important;right:5px!important;min-width:20px;height:20px;font-size:12px}.cat{font-size:13px}}
+@media(min-width:901px){.cgi{gap:6px}.m{padding:6px 8px}.m b{font-size:13.5px!important}.m span{font-size:12.5px!important}.cgi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.mz{border:1px dashed var(--line);border-radius:12px;opacity:.5}[hidden]{display:none!important}.m{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px;padding:0 8px 0 10px!important;white-space:nowrap;overflow:hidden}.m b{font-size:clamp(13px,1.35vw,15.5px)!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.04em}.m span{font-size:13px!important}.m i{top:auto!important;bottom:5px!important;right:6px!important;min-width:24px;height:24px;font-size:14px}.cat{font-size:13px}}
 .dotr{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .row .n{font-weight:700}.row .p{font-size:14px;color:var(--sub)}
@@ -160,7 +160,7 @@ input{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);bord
 {
 const K='rigel-order-v5';
 const CAT={'料理':'#c2410c','アルコール':'#b8860b','ソフトドリンク':'#14917f'};
-const CAP={'料理':9,'アルコール':9,'ソフトドリンク':6};
+const CAP={'料理':8,'アルコール':8,'ソフトドリンク':6};
 const CMAP={'ビール':'アルコール','お酒':'アルコール','ソフトドリンク・お茶':'ソフトドリンク'};
 const COL=['#d9442b','#2b6fd9','#c48a12','#7a4bd1','#14917f','#c2367a','#5a6b1f','#0e7fa6','#a0522d','#4b5563'];
 const LET='ABCDEFGHIJ';
