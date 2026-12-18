@@ -33,13 +33,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hb{background:transparent;border:1px solid var(--gold);color:var(--ai);padding:0 16px}
-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2.25fr) minmax(0,1.2fr);gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.3fr) minmax(0,1.55fr);gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 section{display:flex;flex-direction:column}
 h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
 .newg{background:var(--ai);color:#fff;font-size:15px;font-weight:900;min-height:48px;margin-bottom:8px;padding:0 6px}
 .tables{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
 html,body,button,input,select,label{touch-action:manipulation}
-.gl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--gold)}
+.gl{flex:none;max-height:34%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--gold)}
 .gl h4{margin:0 0 2px;font-size:14px;color:var(--sub)}
 .gi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:2px solid var(--line);padding:6px 12px;text-align:left;min-height:52px}
 .gi.sel{border-color:var(--ink)}
@@ -49,9 +49,9 @@ html,body,button,input,select,label{touch-action:manipulation}
 .grp{display:grid;gap:8px;grid-auto-rows:minmax(68px,1fr)}
 .g6{grid-template-columns:repeat(3,minmax(0,1fr));flex:2}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;padding-top:16px;border-top:2px dashed var(--line)}
-.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:8px;flex:none}
-.g5 .t{min-height:54px;border-radius:12px;padding:2px;align-items:center;text-align:center;line-height:1.15}
-.g5 .t b{font-size:clamp(15px,1.9vw,22px)}.g5 .t span,.g5 .t.has span{font-size:clamp(11px,1.3vw,16px)}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(60px,1fr);gap:8px;flex:1;min-height:0}
+.g5 .t{min-height:0;border-radius:12px;padding:2px;align-items:center;text-align:center;line-height:1.15}
+.g5 .t b{font-size:clamp(17px,2.2vw,26px)}.g5 .t span,.g5 .t.has span{font-size:clamp(11px,1.3vw,16px)}
 .t{background:var(--pan);border:3px solid var(--line);padding:8px;text-align:left;min-height:68px;display:flex;flex-direction:column;justify-content:center;position:relative}
 .t b{font-size:19px}.t span{font-size:14px;color:var(--sub)}
 .t.has{background:var(--c);border-color:var(--c);color:#fff}.t.has span{color:#fff;font-weight:900;font-size:22px}
@@ -78,6 +78,12 @@ html,body,button,input,select,label{touch-action:manipulation}
 .sv{background:var(--red);color:#fff;font-size:17px;font-weight:900;padding:0 10px;min-height:50px;flex:1}
 .sv.fin{background:var(--bg);color:var(--sub);font-weight:500}
 .row.fin .n{color:var(--sub)}
+.row.todo{background:rgba(168,69,47,.09);border-left:6px solid var(--red);padding-left:8px;border-radius:8px;margin-bottom:4px}
+.row.fin{opacity:.7}
+.st{display:flex;gap:8px;margin:4px 0 6px}.st span{flex:1;text-align:center;border-radius:10px;padding:6px 4px;font-weight:900;font-size:15px}
+.st .a{background:var(--red);color:#fff}.st .z{background:var(--bg);color:var(--sub)}
+.mi{position:absolute;top:4px;right:4px;font-style:normal;background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:0 5px;font-size:13px;font-weight:900;line-height:1.4}
+@media(min-width:901px){.cgi{gap:6px}.m{padding:6px 8px}.m b{font-size:13.5px!important}.m span{font-size:12.5px!important}.m i{min-width:24px;height:24px;font-size:14px;top:auto;bottom:5px;right:5px}.cat{font-size:13px}}
 .dotr{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .row .n{font-weight:700}.row .p{font-size:14px;color:var(--sub)}
@@ -187,7 +193,7 @@ function seatBtn(s){
     const on=pick.seats.has(s),blocked=g&&g.l!==pick.l;
     return `<button class="t${on?' pick':''}" data-s="${s}"${blocked?' disabled':''}><b>${s+1}</b><span>${on?'✓':blocked?g.l:g?'今':'空席'}</span></button>`;
   }
-  if(g)return `<button class="t has${g.l===cur?' sel':''}" style="--c:${col(g.l)}" data-s="${s}"><b>${s+1}</b><span>${g.l}${rest(g)?`<i class="dotr"></i>`:''}</span></button>`;
+  if(g)return `<button class="t has${g.l===cur?' sel':''}" style="--c:${col(g.l)}" data-s="${s}"><b>${s+1}</b><span>${g.l}${rest(g)?`<em class="mi">未${rest(g)}</em>`:''}</span></button>`;
   return `<button class="t" data-s="${s}"><b>${s+1}</b><span>空</span></button>`;
 }
 function render(){
@@ -219,7 +225,7 @@ function render(){
     const rows=Object.entries(g.items).filter(([,q])=>q>0),s=sum(g);
     h=`<h3><span class="dot" style="--c:${col(g.l)}"></span>${g.l} のお客さん</h3>
     <div class="seats"><span>${g.seats.map(x=>x+1).join('・')}番（${g.seats.length}名）</span><button id="chg">席移動</button></div>
-    <div class="list">${rows.length?rows.map(([i,q])=>{const sv=(g.sv||{})[i]||0,fin=sv>=q;return `<div class="row${fin?' fin':''}"><div style="grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div class="n">${esc(S.menu[i].n)}</div><div class="p">${yen(S.menu[i].p)} × ${q}</div></div><button class="sv${fin?' fin':''}" data-sv="${i}" style="width:100%">${fin?'✓ 提供済':`提供 ${sv}/${q}`}</button><div class="q"><button class="sm" data-d="${i}">−</button><b>${q}</b><button class="sm" data-a="${i}">＋</button></div></div>`}).join(''):'<div class="empty">メニューをタップすると<br>ここに追加されます</div>'}</div>
+    ${rows.length?`<div class="st"><span class="${rest(g)?'a':'z'}">未提供 ${rest(g)}品</span><span class="z">提供済 ${rows.reduce((a,[i,q])=>a+Math.min(q,(g.sv||{})[i]||0),0)}品</span></div>`:''}<div class="list">${rows.length?[...rows].sort((a,c)=>(((g.sv||{})[a[0]]||0)>=a[1])-(((g.sv||{})[c[0]]||0)>=c[1])).map(([i,q])=>{const sv=(g.sv||{})[i]||0,fin=sv>=q;return `<div class="row${fin?' fin':' todo'}"><div style="grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div class="n">${esc(S.menu[i].n)}</div><div class="p">${yen(S.menu[i].p)} × ${q}</div></div><button class="sv${fin?' fin':''}" data-sv="${i}" style="width:100%">${fin?'✓ 提供済':`提供 ${sv}/${q}`}</button><div class="q"><button class="sm" data-d="${i}">−</button><b>${q}</b><button class="sm" data-a="${i}">＋</button></div></div>`}).join(''):'<div class="empty">メニューをタップすると<br>ここに追加されます</div>'}</div>
     <div class="tot"><span>合計（税込）</span><b>${yen(s)}</b></div>
     <button class="pay" id="pay"${rest(g)?' disabled':''}>${rest(g)?`未提供が${rest(g)}品あります`:armed?'もう一度タップで席を空ける':s?'会計する':'注文なしで席を空ける'}</button>
     <div class="sub"><button id="undo"${hist.length?'':' disabled'}>1つ戻す</button><button id="dayReset">売上リセット</button></div>`;
