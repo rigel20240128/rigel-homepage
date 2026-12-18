@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="月英 注文">
 <meta name="theme-color" content="#FAF4E8">
@@ -33,16 +33,24 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hb{background:transparent;border:1px solid var(--gold);color:var(--ai);padding:0 16px}
-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,2fr) minmax(0,1.3fr);gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2.25fr) minmax(0,1.2fr);gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 section{display:flex;flex-direction:column}
 h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
-.newg{background:var(--ai);color:#fff;font-size:18px;font-weight:900;min-height:56px;margin-bottom:12px}
-.tables{display:flex;flex-direction:column;gap:16px;flex:1}
+.newg{background:var(--ai);color:#fff;font-size:15px;font-weight:900;min-height:48px;margin-bottom:8px;padding:0 6px}
+.tables{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+html,body,button,input,select,label{touch-action:manipulation}
+.gl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--gold)}
+.gl h4{margin:0 0 2px;font-size:14px;color:var(--sub)}
+.gi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:2px solid var(--line);padding:6px 12px;text-align:left;min-height:52px}
+.gi.sel{border-color:var(--ink)}
+.gi i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.gi small{display:block;color:var(--sub);font-size:13px}.gi em{font-style:normal;color:var(--red);font-weight:700;font-size:13px;display:block}
+.gi b{font-size:18px}
 .grp{display:grid;gap:8px;grid-auto-rows:minmax(68px,1fr)}
 .g6{grid-template-columns:repeat(3,minmax(0,1fr));flex:2}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;padding-top:16px;border-top:2px dashed var(--line)}
-.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(72px,1fr);gap:8px;flex:1}
-.g5 .t{border-radius:12px;min-height:0;padding:2px;align-items:center;text-align:center;line-height:1.15}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:8px;flex:none}
+.g5 .t{min-height:54px;border-radius:12px;padding:2px;align-items:center;text-align:center;line-height:1.15}
 .g5 .t b{font-size:clamp(15px,1.9vw,22px)}.g5 .t span,.g5 .t.has span{font-size:clamp(11px,1.3vw,16px)}
 .t{background:var(--pan);border:3px solid var(--line);padding:8px;text-align:left;min-height:68px;display:flex;flex-direction:column;justify-content:center;position:relative}
 .t b{font-size:19px}.t span{font-size:14px;color:var(--sub)}
@@ -51,8 +59,10 @@ h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
 .t.pick{background:var(--red);border-color:var(--red);color:#fff}.t.pick span{color:#fff}
 .picking .t:not(.pick):not(:disabled){border-style:dashed;border-color:var(--red)}
 .menu{flex:1;display:flex;flex-direction:column;gap:10px}
-.cg{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:minmax(84px,1fr);gap:8px}
-.cat{grid-column:1/-1;font-size:15px;font-weight:900;color:var(--k);display:flex;align-items:center;gap:8px}
+.cg{display:flex;flex-direction:column;gap:6px;min-height:0}
+.cgi{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);gap:8px}
+@media(min-width:901px){.cgi{grid-auto-rows:minmax(0,1fr)}.m{min-height:0;padding:8px 10px}.m b{font-size:15px!important;line-height:1.2}.m span{font-size:14px!important}.menu{gap:8px}}
+.cat{flex:none;font-size:14px;font-weight:900;color:var(--k);display:flex;align-items:center;gap:8px}
 .cat::after{content:"";flex:1;height:2px;background:var(--k);opacity:.3}
 .m{border-left:8px solid var(--k)!important}
 .m{background:var(--pan);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;position:relative;transition:transform .08s}
@@ -60,28 +70,28 @@ h2{font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:700}
 .m b{font-size:19px;line-height:1.2}.m span{font-size:17px;color:var(--sub)}
 .m i{position:absolute;top:8px;right:10px;font-style:normal;background:var(--red);color:#fff;border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:900;font-size:15px}
 .ord{background:var(--pan);border-radius:16px;padding:14px;border:2px solid var(--line)}
-.ord h3{margin:0;font-size:26px;font-weight:900;display:flex;align-items:center;gap:10px}
+.ord{padding:10px 12px!important}.ord h3{margin:0;font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}
 .dot{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
 .seats{color:var(--sub);font-size:15px;margin:2px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .seats button{background:var(--ai);color:#fff;font-size:15px;font-weight:700;padding:0 16px}
 .list{flex:1;overflow:auto;min-height:120px}
-.sv{background:var(--red);color:#fff;font-size:15px;font-weight:700;padding:0 12px;min-width:92px}
+.sv{background:var(--red);color:#fff;font-size:17px;font-weight:900;padding:0 10px;min-height:50px;flex:1}
 .sv.fin{background:var(--bg);color:var(--sub);font-weight:500}
 .row.fin .n{color:var(--sub)}
-.t .rest{display:block;font-size:12px!important;font-weight:700}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dotr{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .row .n{font-weight:700}.row .p{font-size:14px;color:var(--sub)}
 .q{display:flex;align-items:center;gap:6px}.q b{min-width:22px;text-align:center;font-size:18px}
 .sm{width:44px;background:var(--bg);font-size:22px;font-weight:900}
 .empty{color:var(--sub);padding:24px 8px;text-align:center;line-height:1.7}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 10px}
-.tot b{font-size:38px;font-weight:900}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 8px}
+.tot b{font-size:32px;font-weight:900}
 .ord{overflow:auto}
 .rcv,.chg{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.rcv b{font-size:30px;font-weight:900}.chg b{font-size:40px;font-weight:900;color:var(--red)}.chg.short b{color:var(--sub);font-size:26px}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}.quick button{background:var(--ai);color:#fff;font-weight:700;font-size:15px}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.pad button{background:var(--bg);font-size:24px;font-weight:900;min-height:52px}
 .big{text-align:center;padding:24px 0}.big span{display:block;color:var(--sub)}.big b{font-size:56px;font-weight:900;color:var(--red)}
-.pay{background:var(--red);color:#fff;font-size:22px;font-weight:900;min-height:60px;width:100%}
+.pay{background:var(--red);color:#fff;font-size:20px;font-weight:900;min-height:54px;width:100%}
 .sub{display:flex;gap:8px;margin-top:8px}.sub button{flex:1;background:var(--bg);font-size:15px}
 .ok{background:var(--ai)!important;color:#fff;font-weight:900}
 dialog{border:0;border-radius:16px;padding:20px;background:var(--pan);color:var(--ink);width:min(560px,92vw)}
@@ -93,9 +103,9 @@ input{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);bord
 .addm{width:100%;background:var(--bg);border:2px dashed var(--gold);color:var(--ai);font-weight:700;margin-bottom:6px}
 .ed{padding-bottom:8px;border-bottom:1px solid var(--line)}
 .note{font-size:13px;color:var(--sub);margin:8px 0 0}
-@media(min-width:901px){body{display:flex;flex-direction:column}main{flex:1;min-height:0}main>section{min-height:0}.menu{overflow:auto}}
+@media(min-width:901px){body{display:flex;flex-direction:column}main{flex:1;min-height:0}main>section{min-height:0}.menu{overflow:hidden}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.ord{grid-column:1/-1}}
-@media(max-width:560px){main{grid-template-columns:minmax(0,1fr)}.t{min-height:56px;padding:6px}.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{grid-template-columns:minmax(0,1fr)}.t{min-height:56px;padding:6px}.cgi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.m{transition:none}}
 </style>
 
@@ -110,7 +120,7 @@ input{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);bord
 </header>
 <main>
   <section>
-    <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px"><button class="newg" id="newg">＋ 新しいお客さん</button><button class="newg" id="mv" style="background:var(--pan);color:var(--ai);border:2px solid var(--ai)">⇄ 席移動</button></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px"><button class="newg" id="newg">＋ 来店</button><button class="newg" id="mv" style="background:var(--pan);color:var(--ai);border:2px solid var(--ai)">⇄ 席移動</button></div>
     <div class="tables" id="tables"></div>
   </section>
   <section><h2>メニュー（タップで追加）</h2><div class="menu" id="menu"></div></section>
@@ -177,18 +187,18 @@ function seatBtn(s){
     const on=pick.seats.has(s),blocked=g&&g.l!==pick.l;
     return `<button class="t${on?' pick':''}" data-s="${s}"${blocked?' disabled':''}><b>${s+1}</b><span>${on?'✓':blocked?g.l:g?'今':'空席'}</span></button>`;
   }
-  if(g)return `<button class="t has${g.l===cur?' sel':''}" style="--c:${col(g.l)}" data-s="${s}"><b>${s+1}</b><span>${g.l}${rest(g)?`<span class="rest">未提供 ${rest(g)}</span>`:''}</span></button>`;
+  if(g)return `<button class="t has${g.l===cur?' sel':''}" style="--c:${col(g.l)}" data-s="${s}"><b>${s+1}</b><span>${g.l}${rest(g)?`<i class="dotr"></i>`:''}</span></button>`;
   return `<button class="t" data-s="${s}"><b>${s+1}</b><span>空</span></button>`;
 }
 function render(){
   $('tables').className='tables'+(pick?' picking':'');
-  $('tables').innerHTML=`<div class="grp g5">${[0,1,2,3,4].map(seatBtn).join('')}</div><div class="grp g5">${[5,6,7,8,9].map(seatBtn).join('')}</div>`;
+  $('tables').innerHTML=`<div class="grp g5">${[0,1,2,3,4].map(seatBtn).join('')}</div><div class="grp g5">${[5,6,7,8,9].map(seatBtn).join('')}</div><div class="gl"><h4>来店中のお客さん（${S.groups.length}組）</h4>${S.groups.length?[...S.groups].sort((a,c)=>a.l<c.l?-1:1).map(g=>`<button class="gi${g.l===cur&&!pick?' sel':''}" data-g="${g.l}" style="--c:${col(g.l)}"${pick?' disabled':''}><i>${g.l}</i><span><small>${g.seats.map(x=>x+1).join('・')}番（${g.seats.length}名）</small>${rest(g)?`<em>未提供 ${rest(g)}</em>`:''}</span><b>${yen(sum(g))}</b></button>`).join(''):'<div class="empty" style="padding:10px">まだいません</div>'}</div>`;
   $('newg').disabled=!!pick||S.groups.length>=10;
   $('mv').disabled=!!pick||!S.groups.length;
   $('mv').textContent=mvWait?'移動する席をタップ':'⇄ 席移動';
   if(pay&&!G(pay.l))pay=null;
   const g=(pick||pay)?null:G(cur);
-  $('menu').innerHTML=Object.keys(CAT).map(c=>{const its=S.menu.map((m,i)=>[m,i]).filter(([m])=>m.n&&m.c===c);return its.length?`<div class="cg" style="--k:${CAT[c]}"><div class="cat">${c}</div>${its.map(([m,i])=>`<button class="m${m.img?' pic':''}" data-m="${i}"${g?'':' disabled'}${m.img?` style="background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.72)),url(${m.img})"`:''}>${g&&g.items[i]?`<i>${g.items[i]}</i>`:''}<b>${esc(m.n)}</b><span>${yen(m.p)}</span></button>`).join('')}</div>`:''}).join('');
+  $('menu').innerHTML=Object.keys(CAT).map(c=>{const its=S.menu.map((m,i)=>[m,i]).filter(([m])=>m.n&&m.c===c);return its.length?`<div class="cg" style="--k:${CAT[c]};flex:${Math.ceil(its.length/3)}"><div class="cat">${c}</div><div class="cgi">${its.map(([m,i])=>`<button class="m${m.img?' pic':''}" data-m="${i}"${g?'':' disabled'}${m.img?` style="background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.72)),url(${m.img})"`:''}>${g&&g.items[i]?`<i>${g.items[i]}</i>`:''}<b>${esc(m.n)}</b><span>${yen(m.p)}</span></button>`).join('')}</div></div>`:''}).join('');
   let h;
   if(pick){
     h=`<h3>${pick.l?`<span class="dot" style="--c:${col(pick.l)}"></span>${pick.l} の席移動`:'新しいお客さん'}</h3>
@@ -209,12 +219,12 @@ function render(){
     const rows=Object.entries(g.items).filter(([,q])=>q>0),s=sum(g);
     h=`<h3><span class="dot" style="--c:${col(g.l)}"></span>${g.l} のお客さん</h3>
     <div class="seats"><span>${g.seats.map(x=>x+1).join('・')}番（${g.seats.length}名）</span><button id="chg">席移動</button></div>
-    <div class="list">${rows.length?rows.map(([i,q])=>{const sv=(g.sv||{})[i]||0,fin=sv>=q;return `<div class="row${fin?' fin':''}"><div><div class="n">${esc(S.menu[i].n)}</div><div class="p">${yen(S.menu[i].p)} × ${q}</div></div><button class="sv${fin?' fin':''}" data-sv="${i}">${fin?'✓ 提供済':`提供 ${sv}/${q}`}</button><div class="q"><button class="sm" data-d="${i}">−</button><b>${q}</b><button class="sm" data-a="${i}">＋</button></div></div>`}).join(''):'<div class="empty">メニューをタップすると<br>ここに追加されます</div>'}</div>
+    <div class="list">${rows.length?rows.map(([i,q])=>{const sv=(g.sv||{})[i]||0,fin=sv>=q;return `<div class="row${fin?' fin':''}"><div style="grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div class="n">${esc(S.menu[i].n)}</div><div class="p">${yen(S.menu[i].p)} × ${q}</div></div><button class="sv${fin?' fin':''}" data-sv="${i}" style="width:100%">${fin?'✓ 提供済':`提供 ${sv}/${q}`}</button><div class="q"><button class="sm" data-d="${i}">−</button><b>${q}</b><button class="sm" data-a="${i}">＋</button></div></div>`}).join(''):'<div class="empty">メニューをタップすると<br>ここに追加されます</div>'}</div>
     <div class="tot"><span>合計（税込）</span><b>${yen(s)}</b></div>
     <button class="pay" id="pay">${armed?'もう一度タップで席を空ける':s?'会計する':'注文なしで席を空ける'}</button>
     <div class="sub"><button id="undo"${hist.length?'':' disabled'}>1つ戻す</button><button id="dayReset">売上リセット</button></div>`;
   }else{
-    h=`<h3>お客さん未選択</h3><div class="empty">「＋ 新しいお客さん」を押して<br>座った席をタップしてください。<br><br>来店中のお客さんは、<br>色のついた席をタップで選べます。</div>
+    h=`<h3>お客さん未選択</h3><div class="empty">「＋ 来店」を押して<br>座った席をタップしてください。<br><br>来店中のお客さんは、<br>色のついた席をタップで選べます。</div>
     <div class="sub"><button id="dayReset">売上リセット</button></div>`;
   }
   $('ord').innerHTML=h;
@@ -234,6 +244,7 @@ document.addEventListener('click',e=>{
     else{const g=owner(s);disarm();pay=null;done=null;if(g)cur=g.l;else{pick={l:null,seats:new Set([s])}}}
     render()}
   else if(d.sv){const g=G(cur);g.sv=g.sv||{};const q=g.items[d.sv]||0,v=g.sv[d.sv]||0;g.sv[d.sv]=v>=q?q-1:v+1;save();render()}
+  else if(d.g){mvWait=false;disarm();pay=null;done=null;cur=d.g;render()}
   else if(d.m)add(d.m,1);
   else if(d.a)add(d.a,1);
   else if(d.d)add(d.d,-1);
