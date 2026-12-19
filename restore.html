@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>リバースエンジニアリング製作｜株式会社RIGEL</title>
-<meta name="description" content="株式会社RIGELのリバースエンジニアリング製作サービス「Hook the Past」。図面がなく他社に断られた、古い機械・車両の取り付け用パーツを、図面起こしから1個単位で製作します。20年来の提携加工先とともに、工場保全部品からヴィンテージ機器の部品まで対応します。">
+<title>3Dモデリング｜株式会社RIGEL</title>
+<meta name="description" content="株式会社RIGELの3Dモデリングサービス。2D図面しかない製品・部品の3Dモデル化（2,000円〜/部品・税別）から、図面のない古い機械・車両パーツの現物からの復元製作「Hook the Past」まで、1個から対応します。">
 <link rel="icon" href="assets/rigel-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,9 +140,10 @@
   }
   .d23-lead{ max-width:760px; margin:0 auto 32px; text-align:center; font-size:15px; color:var(--ink); }
   .d23-cta{ text-align:center; margin-top:28px; }
-  h2.ph span{ display:inline-block; }
+  h2.ph span, h1.ph span{ display:inline-block; }
   /* 料金の目安 */
-  .price-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .price-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:1100px){ .price-cards{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:900px){ .price-cards{ grid-template-columns:1fr; } }
   .price-card{ background:#fff; border:1px solid var(--border); border-radius:22px; padding:30px 26px; box-shadow:0 12px 26px rgba(2,20,26,0.05); position:relative; transition:transform .22s ease, box-shadow .22s ease; }
   .price-card:hover{ transform:translateY(-6px); box-shadow:0 24px 40px rgba(2,20,26,0.11); }
@@ -150,7 +151,7 @@
   .price-card .badge-tag{ position:absolute; top:-12px; right:20px; background:var(--edu); color:#fff; font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; }
   .price-card h4{ font-size:15.5px; font-weight:700; margin-bottom:10px; }
   .price-card p.desc{ font-size:13px; color:var(--sub); margin-bottom:18px; min-height:66px; }
-  .price-card .price{ font-size:19px; font-weight:900; color:var(--dark); }
+  .price-card .price{ font-size:18px; font-weight:900; color:var(--dark); }
   .note-panel{ margin-top:32px; background:#F2F7FC; border:1px solid var(--border); border-radius:18px; padding:22px 26px; font-size:13px; color:var(--sub); text-align:center; }
   .note-panel strong{ color:var(--ink); }
 
@@ -266,7 +267,7 @@
       </a>
       <a href="restore.html" class="nav-tab active">
         <svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>
-        <span>リバース製作</span>
+        <span>3Dモデリング</span>
       </a>
       <a href="kominka.html" class="nav-tab">
         <svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>
@@ -286,7 +287,7 @@
     <a href="fa.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>FA設備</a>
     <a href="rpv200.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>画像処理システム</a>
     <a href="jig.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>3D治具設計</a>
-    <a href="restore.html" class="tab-chip active"><svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>リバース製作</a>
+    <a href="restore.html" class="tab-chip active"><svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>3Dモデリング</a>
     <a href="kominka.html" class="tab-chip"><svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>古民家スペース</a>
     <a href="food.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>飲食業界向け</a>
   </div>
@@ -296,13 +297,15 @@
   <div class="wrap">
     <div class="hero-copy">
       <div class="hero-copy-text">
-        <p class="tagline">Hook the Past</p>
-        <h1>図面がない。他社に断られた。<br>それでも、1個から形にします。</h1>
-        <p class="sub">古い機械・車両の取り付け用パーツ復元製作</p>
+        <p class="tagline">3D Modeling ／ Hook the Past</p>
+        <h1 class="ph"><span>2D図面しかない製品も、</span><br><span>図面がない部品も。</span><br><span>3Dモデルにして、</span><span>形にします。</span></h1>
+        <p class="sub">3Dモデリング（2D図面の3D化・現物からの部品復元製作）</p>
         <p class="lead">
+          紙図面や古い2D CADデータしか残っていない製品・部品の3Dモデル化を、<strong>1部品2,000円〜（税別）</strong>で承ります。<br>
           図面が残っていない、メーカーが対応してくれない——そんな古い機械・車両の【取り付け用パーツ】（ブラケット・リンケージ・カバー等）を、現物から図面を起こし、JIS規格の金属切削加工で1個単位で形にします。
         </p>
         <div class="badge-row">
+          <span class="badge"><span class="dot"></span>2D図面の3D化・1部品2,000円〜（税別）</span>
           <span class="badge"><span class="dot"></span>図面不要・破損した現物を送るだけ</span>
           <span class="badge"><span class="dot"></span>本物の強度・S45C/SUS/アルミ/真鍮の削り出し</span>
           <span class="badge"><span class="dot"></span>資産化・作成した2D/3D図面データもお渡し</span>
@@ -322,77 +325,13 @@
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">こんなお困りごとはありませんか</p>
-      <h2>図面がない。もう作れない。そう言われた方へ</h2>
-    </div>
-    <div class="personas">
-      <div class="persona">
-        <div class="icon-badge"><svg viewBox="0 0 24 24" style="fill:none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-        <h3>産業機械・工場保全のご担当者様</h3>
-        <ul>
-          <li>30年以上前の専用機・包装機・印刷機で、部品1個が破損してラインが停止している</li>
-          <li>メーカーが既に倒産、またはサポート終了（製廃）で部品の調達先がない</li>
-          <li>加工屋に相談したが、「図面がないと作れない」と門前払いされた</li>
-          <li>3Dプリンタの金属造形を検討したが、強度不足やコストの高さで現実的でなかった</li>
-        </ul>
-      </div>
-      <div class="persona">
-        <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-9h3M10 17l4-8"/></svg></div>
-        <h3>旧車・ヴィンテージバイク・船舶オーナー様</h3>
-        <ul>
-          <li>純正パーツ供給が終了し、中古市場にも良品が出回らない</li>
-          <li>キャブレター周辺や特殊リンケージ、ブラケットをワンオフで高精度に作り直したい</li>
-          <li>海外製パーツの個人輸入が難しく、国内で現物から削り出してほしい</li>
-        </ul>
-      </div>
-      <div class="persona">
-        <div class="icon-badge"><svg viewBox="0 0 24 24" style="fill:none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M15 6v6M13 9h4"/><rect x="7" y="15" width="10" height="3" rx="1"/></svg></div>
-        <h3>ヴィンテージ音響・ジュークボックス・アミューズメント機器オーナー様</h3>
-        <ul>
-          <li>海外製・インチ規格・特殊ピッチの真鍮ギアやカムが摩耗して動かない</li>
-          <li>樹脂ギアが経年劣化で割れたため、今度は耐久性の高い金属製で再製作したい</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">選ばれる3つの理由</p>
-      <h2>なぜ現物だけで作れるのか</h2>
-    </div>
-    <div class="reasons">
-      <div class="reason">
-        <div class="icon-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
-        <h4>設計意図の逆算・復元設計</h4>
-        <p>単なる採寸屋ではありません。長年FA機械設計を手がけるプロのエンジニアが、相手側パーツとの嵌合やギアの噛み合いから「新品当時の正規寸法」を機構的に逆算。摩耗や欠けがある状態から、本来の形状を正確に復元します。</p>
-      </div>
-      <div class="reason">
-        <div class="icon-ring"><svg viewBox="0 0 24 24" style="fill:none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></div>
-        <h4>JIS規格金属による信頼の切削・旋盤加工</h4>
-        <p>樹脂や金属3Dプリント特有の「巣（空隙）」「熱変形」「疲労強度不足」のリスクを排除。S45C・SUS304・A5052・C3604等の規格材から、20年来の提携加工先とともに高精度にマシニング・旋盤切削加工。熱処理・表面処理まで対応します。</p>
-      </div>
-      <div class="reason">
-        <div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/></svg></div>
-        <h4>図面データの納品で「資産」として残す</h4>
-        <p>復元にあたって作成した2D製作図面（PDF/DXF）および3D CADデータ（STEP）は、完成部品と一緒にお渡しします。一度図面化してしまえば、将来再び破損した際も、図面番号をお伝えいただくだけで再製作が可能です。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="alt" id="drawing-to-3d">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">2D図面の3Dモデル化</p>
       <h2 class="ph"><span>2D図面しかない製品も、</span><span>低コストで3Dモデルに</span></h2>
     </div>
-    <p class="d23-lead">リバースエンジニアリングは、図面のない部品を形にするだけではありません。紙図面や古い2D CADデータしか残っていない製品・部品を、低コストで3Dモデル化いたします。</p>
+    <p class="d23-lead">紙図面や古い2D CADデータしか残っていない製品・部品を、低コストで3Dモデル化いたします。</p>
 
     <div class="d23-figure">
       <div class="d23-pane">
@@ -470,9 +409,73 @@
     </div>
 
     <div class="note-panel">
-      <strong>料金は、図面の枚数・形状の複雑さにより異なります。</strong>図面（写真・PDFでも可）をお送りいただければ、お見積りいたします。
+      <strong>料金：2,000円〜／部品（税別）</strong>　形状の複雑さにより異なります。図面（写真・PDFでも可）をお送りいただければ、お見積りいたします。
     </div>
     <div class="d23-cta"><a class="btn" href="contact.html?type=restore">2D図面の3D化を相談する</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">現物からの部品復元 ― Hook the Past</p>
+      <h2>図面がない。もう作れない。そう言われた方へ</h2>
+    </div>
+    <div class="personas">
+      <div class="persona">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" style="fill:none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>産業機械・工場保全のご担当者様</h3>
+        <ul>
+          <li>30年以上前の専用機・包装機・印刷機で、部品1個が破損してラインが停止している</li>
+          <li>メーカーが既に倒産、またはサポート終了（製廃）で部品の調達先がない</li>
+          <li>加工屋に相談したが、「図面がないと作れない」と門前払いされた</li>
+          <li>3Dプリンタの金属造形を検討したが、強度不足やコストの高さで現実的でなかった</li>
+        </ul>
+      </div>
+      <div class="persona">
+        <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-9h3M10 17l4-8"/></svg></div>
+        <h3>旧車・ヴィンテージバイク・船舶オーナー様</h3>
+        <ul>
+          <li>純正パーツ供給が終了し、中古市場にも良品が出回らない</li>
+          <li>キャブレター周辺や特殊リンケージ、ブラケットをワンオフで高精度に作り直したい</li>
+          <li>海外製パーツの個人輸入が難しく、国内で現物から削り出してほしい</li>
+        </ul>
+      </div>
+      <div class="persona">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" style="fill:none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M15 6v6M13 9h4"/><rect x="7" y="15" width="10" height="3" rx="1"/></svg></div>
+        <h3>ヴィンテージ音響・ジュークボックス・アミューズメント機器オーナー様</h3>
+        <ul>
+          <li>海外製・インチ規格・特殊ピッチの真鍮ギアやカムが摩耗して動かない</li>
+          <li>樹脂ギアが経年劣化で割れたため、今度は耐久性の高い金属製で再製作したい</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">選ばれる3つの理由</p>
+      <h2>なぜ現物だけで作れるのか</h2>
+    </div>
+    <div class="reasons">
+      <div class="reason">
+        <div class="icon-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+        <h4>設計意図の逆算・復元設計</h4>
+        <p>単なる採寸屋ではありません。長年FA機械設計を手がけるプロのエンジニアが、相手側パーツとの嵌合やギアの噛み合いから「新品当時の正規寸法」を機構的に逆算。摩耗や欠けがある状態から、本来の形状を正確に復元します。</p>
+      </div>
+      <div class="reason">
+        <div class="icon-ring"><svg viewBox="0 0 24 24" style="fill:none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></div>
+        <h4>JIS規格金属による信頼の切削・旋盤加工</h4>
+        <p>樹脂や金属3Dプリント特有の「巣（空隙）」「熱変形」「疲労強度不足」のリスクを排除。S45C・SUS304・A5052・C3604等の規格材から、20年来の提携加工先とともに高精度にマシニング・旋盤切削加工。熱処理・表面処理まで対応します。</p>
+      </div>
+      <div class="reason">
+        <div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/></svg></div>
+        <h4>図面データの納品で「資産」として残す</h4>
+        <p>復元にあたって作成した2D製作図面（PDF/DXF）および3D CADデータ（STEP）は、完成部品と一緒にお渡しします。一度図面化してしまえば、将来再び破損した際も、図面番号をお伝えいただくだけで再製作が可能です。</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -555,15 +558,20 @@
     </div>
     <div class="price-cards">
       <div class="price-card">
+        <h4>2D図面の3Dモデル化</h4>
+        <p class="desc">紙図面・PDF・DXFなどの2D図面から3Dモデルを作成。STEPなど汎用形式で納品します。形状により異なります。</p>
+        <div class="price"><span style="white-space:nowrap;">2,000円</span> 〜 ／部品</div>
+      </div>
+      <div class="price-card">
         <h4>単一部品 復元プラン</h4>
         <p class="desc">破損・摩耗パーツ1点の精密リバース図面化・金属切削加工。部品1点の製作・納品、完成2D/3D図面データ譲渡込み。</p>
-        <div class="price">80,000円 〜 150,000円</div>
+        <div class="price"><span style="white-space:nowrap;">80,000円</span> 〜 <span style="white-space:nowrap;">150,000円</span></div>
       </div>
       <div class="price-card featured">
         <span class="badge-tag">推奨・最多依頼</span>
         <h4>ユニット・嵌合一括復元プラン</h4>
         <p class="desc">噛み合うギア2枚、または軸＋カラー＋ブラケットなど、連動する1ブロック（2〜3点）を一括復元。現品合わせによる確実な嵌合確認。</p>
-        <div class="price">200,000円 〜 350,000円</div>
+        <div class="price"><span style="white-space:nowrap;">200,000円</span> 〜 <span style="white-space:nowrap;">350,000円</span></div>
       </div>
       <div class="price-card">
         <h4>リピート追加製作</h4>
