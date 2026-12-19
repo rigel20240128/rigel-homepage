@@ -425,8 +425,9 @@
   footer p{ font-size:12.5px; color:var(--sub); }
   /* 公式YouTube（会社概要の末尾） */
   .rigel-yt-simple{ margin-top:28px; padding:32px 28px; background:#fff; border:1px solid #E2E8F0; border-radius:22px; text-align:center; }
-  .rigel-yt-icon-link{ display:inline-block; margin:0 0 6px; }
-  .rigel-yt-icon{ display:block; width:70px; height:auto; }
+  .rigel-yt-head{ display:inline-flex; align-items:center; gap:10px; margin:0 0 12px; text-decoration:none; }
+  .rigel-yt-icon{ display:block; width:56px; height:auto; }
+  .rigel-yt-head .rigel-yt-eyebrow{ margin:0; font-size:20px; letter-spacing:0.08em; color:var(--ink); }
   .rigel-yt-eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:0.16em; color:var(--main); margin:0 0 10px; }
   .rigel-yt-lead{ font-size:15px; color:var(--ink); line-height:1.9; margin:0 auto 22px; max-width:620px; }
   .rigel-yt-btn{ display:inline-flex; align-items:center; gap:8px; padding:14px 28px; background:#026881; color:#fff; border-radius:999px; font-size:15px; font-weight:700; text-decoration:none; transition:background .15s ease, transform .15s ease; }
@@ -801,9 +802,8 @@ table.company td,
     </div>
 
     <div class="rigel-yt-simple">
-      <a href="https://www.youtube.com/channel/UC_4AD_DsdYIBjEefld77OlQ" target="_blank" rel="noopener noreferrer" class="rigel-yt-icon-link" aria-label="株式会社RIGEL 公式YouTube"><img src="assets/yt_icon_red_digital.png" alt="YouTube" width="70" height="60" class="rigel-yt-icon"></a>
-      <p class="rigel-yt-eyebrow">YouTube</p>
-      <p class="rigel-yt-lead"><span>中小企業の社長向けに、</span><span>失敗しない設備投資や自動化の考え方を</span><span>5分動画で発信していきます。</span></p>
+      <a class="rigel-yt-head" href="https://www.youtube.com/channel/UC_4AD_DsdYIBjEefld77OlQ" target="_blank" rel="noopener noreferrer"><img src="assets/yt_icon_red_digital.png" alt="" width="56" height="48" class="rigel-yt-icon"><span class="rigel-yt-eyebrow">YouTube</span></a>
+      <p class="rigel-yt-lead"><span>製造現場に有意義な情報を</span><span>定期的に配信していきます。</span></p>
       <a href="https://www.youtube.com/channel/UC_4AD_DsdYIBjEefld77OlQ" target="_blank" rel="noopener noreferrer" class="rigel-yt-btn">株式会社RIGEL 公式YouTubeを見る →</a>
     </div>
   </div>
