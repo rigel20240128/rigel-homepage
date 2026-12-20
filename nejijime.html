@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卓上ロボット式ネジ締ユニット｜ネジ締め工程の自動化・省人化を一貫対応｜株式会社RIGEL</title>
+<meta name="description" content="卓上ロボットとネジ締めドライバーに、専用治具・安全カバー・作業者登録・ワークQRコードによるプログラム自動切換え・ロギング・トレーサビリティ連携を組み合わせ、据付設置・操作講習まで一貫対応します。お持ちのワークとネジでの実機テストは無償です。">
+<link rel="canonical" href="https://rigel-works.com/nejijime.html">
+<link rel="icon" href="assets/rigel-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --main:#026881;
+    --dark:#014B5D;
+    --deep:#052E38;
+    --light:#74ACBA;
+    --bg:#F7F6F3;
+    --ink:#17181A;
+    --sub:#6B6E73;
+    --border:#E3E1DB;
+    --accent:#E8622C;
+    --edu:#2F80ED;
+    --edu-dark:#1B5FC4;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:"Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.8;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; position:relative; }
+  svg{ display:block; }
+  .ic{ width:26px; height:26px; }
+
+  /* header (TDR-style: single small logo, flat icon+label tabs) */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,246,243,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-row{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand{ display:flex; align-items:center; }
+  .brand img.logo-mark{ height:28px; width:auto; }
+
+  nav.main-nav{ display:flex; align-items:center; gap:4px; }
+  .nav-tab{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:8px 13px; border-radius:12px; text-decoration:none; color:var(--sub);
+    font-size:10.5px; font-weight:600; min-width:60px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-tab svg{ width:19px; height:19px; fill:var(--edu); }
+  .nav-tab:hover{ background:#F2F7FC; color:var(--ink); }
+  .nav-tab.active{ background:#EEF4FC; color:var(--edu); }
+  .nav-sep{ width:1px; height:26px; background:var(--border); margin:0 6px; }
+  nav.main-nav a.plain{ font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; padding:6px 4px; }
+  nav.main-nav a.plain:hover{ color:var(--main); }
+  nav.main-nav a.nav-cta{
+    background:var(--main); color:#fff; padding:10px 20px; border-radius:999px;
+    font-weight:700; font-size:14px; text-decoration:none; margin-left:4px;
+  }
+  nav.main-nav a.nav-cta:hover{ background:var(--dark); }
+
+  .tab-scroll{ display:none; }
+
+  @media (max-width:1000px){
+    nav.main-nav .nav-tab, nav.main-nav .nav-sep{ display:none; }
+    .tab-scroll{
+      display:flex; gap:8px; overflow-x:auto; padding:10px 20px 12px;
+      border-top:1px solid var(--border); -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    }
+    .tab-scroll::-webkit-scrollbar{ display:none; }
+    .tab-chip{
+      flex-shrink:0; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px;
+      background:#F2F7FC; color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:600; white-space:nowrap;
+    }
+    .tab-chip svg{ width:15px; height:15px; fill:var(--edu); }
+    .tab-chip.active{ background:var(--edu); color:#fff; }
+    .tab-chip.active svg{ fill:#fff; }
+  }
+  @media (max-width:520px){
+    nav.main-nav a.plain{ display:none; }
+    nav.main-nav a.nav-cta{ padding:8px 14px; font-size:12px; }
+  }
+
+  /* hero (トップページと統一：白地＋ブランドカラー) */
+  .hero{
+    position:relative; min-height:auto; display:flex; align-items:center; padding:88px 0 72px;
+    background:var(--bg); color:var(--ink); overflow:hidden;
+  }
+  .hero::before{ display:none; }
+  .hero .wrap{ display:grid; grid-template-columns:1fr auto; align-items:stretch; gap:40px; }
+  @media (max-width:900px){ .hero .wrap{ grid-template-columns:1fr; } .hero-visual{ order:-1; margin-bottom:8px; } }
+  .hero-copy{ position:relative; z-index:2; }
+  .hero-copy-text{ min-height:374px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; background:#EEF4FC;
+    padding:8px 16px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:0.08em;
+    margin-bottom:24px; color:var(--dark);
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .hero .tagline, .section-head .tagline{ font-size:13px; font-weight:700; letter-spacing:0.2em; color:var(--main); text-transform:uppercase; margin-bottom:14px; }
+  .hero h1{ font-size:clamp(28px, 4vw, 44px); font-weight:900; color:var(--dark); max-width:600px; margin:0 0 20px; line-height:1.5; }
+  .hero .sub{ font-size:16px; font-weight:500; color:var(--ink); opacity:0.9; margin-bottom:10px; }
+  .hero p.lead{ font-size:15.5px; color:var(--sub); max-width:520px; margin:0 0 40px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:16px 34px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; font-size:15px; border-radius:999px; border:1.5px solid var(--accent);
+    box-shadow:0 12px 26px rgba(232,98,44,0.30); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ background:#d1551f; border-color:#d1551f; transform:translateY(-2px); }
+  .btn.outline{ background:transparent; color:var(--dark); border:1.5px solid var(--border); margin-left:12px; box-shadow:none; }
+  .btn.outline:hover{ background:#F2F7FC; border-color:var(--main); transform:translateY(-2px); }
+  @media (max-width:480px){ .btn.outline{ margin-left:0; margin-top:12px; } }
+  .hero-visual{ position:relative; z-index:1; height:100%; max-width:min(560px, 48vw); display:flex; flex-direction:column; align-items:center; }
+  .hero-visual svg{ width:100%; height:100%; filter:drop-shadow(0 18px 30px rgba(2,20,26,0.14)); }
+  .hero-visual .card{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:28px; box-shadow:0 18px 32px rgba(2,20,26,0.10); border:1px solid var(--border); padding:16px; }
+  .hero-visual .card img{ height:100%; width:auto; max-width:100%; object-fit:contain; border-radius:14px; }
+  .device-tag{
+    display:inline-flex; align-items:center; gap:8px; background:#EEF4FC; color:var(--dark);
+    padding:8px 16px; border-radius:999px; font-size:12.5px; font-weight:700; margin-top:14px;
+    box-shadow:none; border:1px solid var(--border); white-space:nowrap;
+  }
+
+  /* section generic */
+  section{ padding:96px 0; position:relative; }
+  section.alt{ background:#fff; }
+  .kicker{ font-size:12.5px; font-weight:700; letter-spacing:0.16em; color:var(--edu); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:9px; justify-content:center; }
+  .kicker::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; border-radius:2px; }
+  h2{ font-size:clamp(24px, 3vw, 32px); font-weight:900; color:var(--dark); margin-bottom:20px; text-align:center; }
+  .section-head{ text-align:center; max-width:680px; margin:0 auto 56px; }
+  .section-head p{ color:var(--sub); font-size:15px; }
+  .section-head p.tagline{ font-size:13px; color:var(--main); }
+
+  /* problem/solution */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:760px){ .grid2{ grid-template-columns:1fr; } }
+  .card{
+    background:#fff; border:1px solid var(--border); border-radius:24px; padding:38px; position:relative;
+    box-shadow:0 12px 26px rgba(2,20,26,0.06); transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 26px 42px rgba(2,20,26,0.12); }
+  .card .icon-badge{ width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; transition:transform .22s ease; }
+  .card:hover .icon-badge{ transform:scale(1.08) rotate(-2deg); }
+  .card.problem .icon-badge{ background:#FBEDE6; }
+  .card.problem .icon-badge svg{ fill:var(--accent); }
+  .card.solution .icon-badge{ background:#E6EFFB; }
+  .card.solution .icon-badge svg{ fill:var(--edu); }
+  .card h3{ font-size:17px; font-weight:700; margin-bottom:16px; }
+  .card ul{ list-style:none; }
+  .card li{ color:var(--sub); font-size:14.5px; padding:8px 0 8px 22px; position:relative; border-top:1px dashed var(--border); }
+  .card li:first-child{ border-top:none; }
+  .card li::before{ content:"—"; position:absolute; left:0; color:var(--edu); font-weight:700; }
+
+  .lead-panel{
+    margin-top:44px; background:linear-gradient(160deg,#fff,#EEF4FC); border:1px solid var(--border); border-radius:24px;
+    padding:36px 40px; text-align:center; box-shadow:0 10px 22px rgba(2,20,26,0.05);
+  }
+  .lead-panel p{ font-size:15px; color:var(--sub); max-width:720px; margin:0 auto; }
+  .lead-panel strong{ color:var(--dark); }
+
+  /* feature flow */
+  .flow{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+  @media (max-width:900px){ .flow{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .flow{ grid-template-columns:1fr; } }
+  .flow-card{
+    background:#fff; border:1px solid var(--border); border-radius:22px; padding:28px 22px; text-align:left;
+    box-shadow:0 12px 26px rgba(2,20,26,0.05); transition:transform .22s ease, box-shadow .22s ease; position:relative;
+  }
+  .flow-card:hover{ transform:translateY(-6px); box-shadow:0 24px 40px rgba(2,20,26,0.11); }
+  .flow-card .step-num{
+    position:absolute; top:20px; right:22px; font-size:26px; font-weight:900; color:var(--border);
+  }
+  .flow-card .icon-ring{
+    width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(150deg, var(--edu), var(--edu-dark)); margin-bottom:18px;
+    box-shadow:0 8px 16px rgba(47,128,237,0.32); transition:transform .22s ease;
+  }
+  .flow-card:hover .icon-ring{ transform:scale(1.1); }
+  .flow-card .icon-ring svg{ width:24px; height:24px; fill:#fff; }
+  .flow-card h4{ font-size:15px; font-weight:700; margin-bottom:6px; }
+  .flow-card p{ font-size:13px; color:var(--sub); word-break:auto-phrase; }
+
+  /* reasons */
+  .reasons{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:760px){ .reasons{ grid-template-columns:1fr; } }
+  .reason{ background:#fff; border:1px solid var(--border); border-radius:20px; padding:26px; box-shadow:0 10px 22px rgba(2,20,26,0.05); }
+  .reason .num{ font-size:12px; font-weight:900; color:var(--edu); letter-spacing:0.08em; margin-bottom:10px; }
+  .reason h4{ font-size:15px; font-weight:700; margin-bottom:8px; }
+  .reason p{ font-size:13.5px; color:var(--sub); word-break:auto-phrase; }
+  .flow-card p span, .reason p span{ display:inline-block; }
+
+  .quote-panel{
+    background:linear-gradient(120deg, var(--deep), var(--dark) 55%, var(--edu-dark)); color:#fff;
+    border-radius:28px; padding:44px 48px; box-shadow:0 24px 40px rgba(2,20,26,0.20); position:relative; overflow:hidden;
+    text-align:center;
+  }
+  .quote-panel::after{ content:""; position:absolute; right:-40px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(116,172,186,0.30), transparent 70%); }
+  .quote-panel h3{ position:relative; z-index:1; font-size:19px; font-weight:800; margin-bottom:16px; }
+  .quote-panel p{ position:relative; z-index:1; color:rgba(255,255,255,0.82); font-size:14.5px; max-width:640px; margin:0 auto 28px; }
+  .quote-chip-row{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; position:relative; z-index:1; }
+  .quote-chip{
+    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:999px;
+    padding:10px 18px; font-size:13px; font-weight:500; display:flex; align-items:center; gap:8px;
+  }
+  .quote-chip .dot{ width:6px; height:6px; border-radius:50%; background:#9FC3F5; }
+
+  /* summary: flow + support */
+  .summary-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; }
+  @media (max-width:820px){ .summary-grid{ grid-template-columns:1fr; } }
+  .info-panel{ background:#fff; border:1px solid var(--border); border-radius:22px; padding:36px; box-shadow:0 10px 22px rgba(2,20,26,0.05); }
+  .info-panel h3{ font-size:15.5px; font-weight:700; margin-bottom:18px; }
+  table.terms{ width:100%; border-collapse:collapse; }
+  table.terms th, table.terms td{ text-align:left; padding:12px 0; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:top; }
+  table.terms tr:last-child th, table.terms tr:last-child td{ border-bottom:none; }
+  table.terms th{ width:120px; color:var(--sub); font-weight:500; }
+  .support-list{ display:flex; flex-direction:column; gap:14px; }
+  .support-item{ display:flex; align-items:center; gap:14px; background:#F2F7FC; border-radius:14px; padding:14px 16px; }
+  .support-item .icon-ring{ width:38px; height:38px; border-radius:50%; background:var(--edu); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .support-item .icon-ring svg{ width:18px; height:18px; fill:#fff; }
+  .support-item span{ font-size:13.5px; font-weight:500; }
+
+  /* contact */
+  .contact{
+    position:relative; overflow:hidden;
+    background: radial-gradient(ellipse 700px 420px at 85% 0%, rgba(80,150,237,0.22), transparent 60%), linear-gradient(160deg, var(--deep), var(--dark) 70%);
+    color:#fff; text-align:center;
+  }
+  .contact .wrap{ position:relative; z-index:1; }
+  .contact .icon-ring{ width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
+  .contact .icon-ring svg{ width:26px; height:26px; fill:#fff; }
+  .contact .kicker{ color:#9FC3F5; }
+  .contact .kicker::before{ display:none; }
+  .contact h2{ color:#fff; }
+  .contact p{ color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto 32px; font-size:15px; }
+  .contact .btn{ background:#fff; color:var(--dark); border-color:#fff; box-shadow:0 14px 28px rgba(1,25,32,0.30); }
+  .contact .btn:hover{ background:var(--light); color:#fff; border-color:var(--light); }
+
+  footer{ padding:44px 0; text-align:center; background:#fff; border-top:1px solid var(--border); }
+  footer img.logo-mark{ height:22px; width:auto; margin:0 auto 16px; opacity:0.85; }
+  footer p{ font-size:12.5px; color:var(--sub); }
+  footer .foot-links{ margin-bottom:10px; }
+  footer .foot-links a{ color:var(--sub); text-decoration:none; }
+  footer .foot-links a:hover{ color:var(--main); text-decoration:underline; }
+  footer .foot-links .sep{ margin:0 10px; color:var(--border); }
+  .reasons.four{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .reasons.four{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .reasons.four{ grid-template-columns:1fr; } }
+  .faq .info-panel h3{ color:var(--dark); }
+  .faq .info-panel p{ font-size:14px; color:var(--sub); }
+  /* このページのカードはリンクではないため、マウスを合わせても動かさない */
+  .card:hover, .card.static:hover{ transform:none; box-shadow:0 12px 26px rgba(2,20,26,0.06); }
+  .card:hover .icon-badge{ transform:none; }
+  .flow-card:hover{ transform:none; box-shadow:0 12px 26px rgba(2,20,26,0.05); }
+  .flow-card:hover .icon-ring{ transform:none; }
+  table.spec3 th, table.spec3 td{ text-align:left; padding:12px 8px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:top; }
+  table.spec3{ width:100%; border-collapse:collapse; }
+  table.spec3 thead th{ font-size:12.5px; color:var(--dark); font-weight:700; background:#EEF4FC; }
+  table.spec3 tbody th{ color:var(--sub); font-weight:500; width:80px; }
+  table.spec3 tr:last-child th, table.spec3 tr:last-child td{ border-bottom:none; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1WZV2F36X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1WZV2F36X');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL"></a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>
+        <span>ホーム</span>
+      </a>
+      <a href="fa.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>
+        <span>FA設備</span>
+      </a>
+      <a href="nejijime.html" class="nav-tab active">
+        <svg viewBox="0 -960 960 960"><path d="M686-132 444-376q-20 8-40.5 12t-43.5 4q-100 0-170-70t-70-170q0-36 10-68.5t28-61.5l146 146 72-72-146-146q29-18 61.5-28t68.5-10q100 0 170 70t70 170q0 23-4 43.5T584-516l244 242q12 12 12 29t-12 29l-84 84q-12 12-29 12t-29-12Z"/></svg>
+        <span>ネジ締め</span>
+      </a>
+      <a href="rpv200.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>
+        <span>画像処理システム</span>
+      </a>
+      <a href="jig.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>
+        <span>3D治具設計</span>
+      </a>
+      <a href="restore.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>
+        <span>3Dモデリング</span>
+      </a>
+      <a href="kominka.html" class="nav-tab">
+        <svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>
+        <span>古民家スペース</span>
+      </a>
+      <a href="food.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>
+        <span>飲食業界向け</span>
+      </a>
+      <span class="nav-sep"></span>
+      <a href="index.html#company" class="plain">会社概要</a>
+      <a class="nav-cta" href="contact.html?type=fa">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="tab-scroll">
+    <a href="index.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>ホーム</a>
+    <a href="fa.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>FA設備</a>
+    <a href="nejijime.html" class="tab-chip active"><svg viewBox="0 -960 960 960"><path d="M686-132 444-376q-20 8-40.5 12t-43.5 4q-100 0-170-70t-70-170q0-36 10-68.5t28-61.5l146 146 72-72-146-146q29-18 61.5-28t68.5-10q100 0 170 70t70 170q0 23-4 43.5T584-516l244 242q12 12 12 29t-12 29l-84 84q-12 12-29 12t-29-12Z"/></svg>ネジ締め</a>
+    <a href="rpv200.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>画像処理システム</a>
+    <a href="jig.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>3D治具設計</a>
+    <a href="restore.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>3Dモデリング</a>
+    <a href="kominka.html" class="tab-chip"><svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>古民家スペース</a>
+    <a href="food.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>飲食業界向け</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="hero-copy-text">
+        <h1>ネジ締め工程を、<br>卓上ロボットで<br>まるごと自動化。</h1>
+        <p class="sub">卓上ロボット式ネジ締ユニット｜専用治具から据付・操作講習まで一貫対応</p>
+        <p class="lead">ロボットとネジ締めドライバーを置くだけではありません。専用治具、安全カバー、作業者登録、ワークのQRコードによるプログラム自動切換え・ロギング、お客様サーバーとのトレーサビリティ連携、据付設置、操作講習まで、RIGELが一貫して対応します。</p>
+      </div>
+      <a class="btn" href="contact.html?type=fa">無償の実機テストを相談する</a>
+      <a class="btn outline" href="#scope">対応範囲・仕様を見る</a>
+    </div>
+    <div class="hero-visual">
+      <div class="card static">
+        <img src="assets/nejijime_step4_web.jpg" alt="安全架台に組み込んだ卓上ロボット式ネジ締ユニット">
+      </div>
+      <span class="device-tag">既存の作業台に設置できるコンパクト設計</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">課題とソリューション</p>
+      <h2>ネジ締め作業で、こんなお悩みはありませんか</h2>
+    </div>
+    <div class="grid2">
+      <div class="card problem">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none" stroke="#E8622C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+        <h3>ネジ締めの現場で</h3>
+        <ul>
+          <li>人手が足りず、求人を出しても採用コストがかさむ</li>
+          <li>手作業による締め付け品質のばらつきが心配</li>
+          <li>締め忘れ・斜め締め・トルク不足などのヒューマンエラーをなくしたい</li>
+          <li>大掛かりなライン改修はできない、多品種少量生産にも対応したい</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>卓上ロボット式ネジ締ユニットなら</h3>
+        <ul>
+          <li>1台で安定した稼働が見込め、作業員を他の重要業務へ配置転換できます</li>
+          <li>トルク管理機能により、締め付け品質を一定に保てます</li>
+          <li>既存の作業台にそのまま設置でき、大掛かりなライン改修は不要です</li>
+          <li>プログラムの切り替えで、多品種少量生産にも柔軟に対応できます</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <style>
+    .steps{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; align-items:stretch; }
+    @media (max-width:1000px){ .steps{ grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:700px){ .steps{ grid-template-columns:1fr 1fr; } }
+    @media (max-width:460px){ .steps{ grid-template-columns:1fr; } }
+    .step-card{ background:#fff; border:1px solid var(--border); border-radius:20px; padding:14px 14px 20px; box-shadow:0 10px 22px rgba(2,20,26,0.05); position:relative; }
+    .step-card .step-img{ background:linear-gradient(180deg,#93FFFF,#E8FFFF); border-radius:12px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:14px; }
+    .step-card .step-img img{ max-height:100%; width:auto; object-fit:contain; }
+    .step-card .num{ font-size:12px; font-weight:900; color:var(--edu); letter-spacing:0.08em; margin-bottom:4px; }
+    .step-card h4{ font-size:15px; font-weight:700; margin-bottom:8px; line-height:1.5; }
+    .step-card p.d{ font-size:13px; color:var(--sub); }
+    .step-card ul{ list-style:none; }
+    .step-card li{ font-size:12.5px; color:var(--sub); padding:6px 0 6px 14px; position:relative; border-top:1px dashed var(--border); line-height:1.6; }
+    .step-card li:first-child{ border-top:none; }
+    .step-card li::before{ content:""; position:absolute; left:0; top:13px; width:6px; height:6px; border-radius:50%; background:var(--edu); }
+    .step-card li b{ color:var(--ink); font-weight:700; }
+    .step-card.rigel{ border-color:#BFD6F6; }
+    .scope-bar{ display:grid; grid-template-columns:1fr 4fr; gap:16px; margin-bottom:14px; font-size:12.5px; font-weight:700; text-align:center; }
+    .scope-bar span{ padding:8px; border-radius:999px; }
+    .scope-bar .base{ background:#EEF0F1; color:var(--sub); }
+    .scope-bar .ours{ background:var(--edu); color:#fff; }
+    @media (max-width:1000px){ .scope-bar{ display:none; } }
+    .onsite{ margin-top:28px; background:#EEF4FC; border-radius:20px; padding:18px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:center; }
+    .onsite .lbl{ font-size:14px; font-weight:700; color:var(--dark); margin-right:8px; }
+    .onsite .pill{ background:var(--edu); color:#fff; border-radius:999px; padding:8px 22px; font-size:14px; font-weight:700; }
+    .onsite .pill.goal{ background:#fff; color:var(--edu-dark); border:2px solid var(--edu); }
+    .onsite .arr{ color:var(--edu); font-weight:900; }
+  </style>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">対応範囲</p>
+      <h2><span style="display:inline-block">ロボット単体から、</span><span style="display:inline-block">現場で使える設備まで</span></h2>
+      <p>卓上ロボットにネジ締めツール、専用治具、安全架台、オプションを組み込み、据付設置・操作講習まで一貫して対応します。</p>
+    </div>
+    <div class="scope-bar"><span class="base">ロボット単体</span><span class="ours">ここからRIGELが設計・組付け</span></div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-img"><img src="assets/nejijime_step1_web.jpg" alt="STEP1 ロボット単体" loading="lazy"></div>
+        <p class="num">STEP 1</p>
+        <h4>ロボット単体</h4>
+        <p class="d">ベースとなる卓上ロボットです。</p>
+      </div>
+      <div class="step-card rigel">
+        <div class="step-img"><img src="assets/nejijime_step2_web.jpg" alt="STEP2 ネジ締めツール追加" loading="lazy"></div>
+        <p class="num">STEP 2</p>
+        <h4>ネジ締めツール追加</h4>
+        <p class="d">ロボットにネジ締めツールを追加します。</p>
+      </div>
+      <div class="step-card rigel">
+        <div class="step-img"><img src="assets/nejijime_step3_web.jpg" alt="STEP3 ワーク専用治具の設計・組付" loading="lazy"></div>
+        <p class="num">STEP 3</p>
+        <h4>ワーク専用治具の設計・組付</h4>
+        <p class="d">お客様のワークに合わせた専用治具を設計し、組み付けます。</p>
+      </div>
+      <div class="step-card rigel">
+        <div class="step-img"><img src="assets/nejijime_step4_web.jpg" alt="STEP4 安全架台" loading="lazy"></div>
+        <p class="num">STEP 4</p>
+        <h4>安全架台</h4>
+        <ul><li>アルミフレーム架台</li><li>ライトカーテン</li><li>パトライト</li></ul>
+      </div>
+      <div class="step-card rigel">
+        <div class="step-img"><img src="assets/nejijime_step5_web.jpg" alt="STEP5 オプション追加" loading="lazy"></div>
+        <p class="num">STEP 5</p>
+        <h4>オプション追加</h4>
+        <ul><li><b>ハンディーリーダー</b><br>作業者登録</li><li><b>QRリーダー</b><br>ワーク型式読み取り、プログラム自動切換</li><li><b>PLC</b><br>製造管理、トレーサビリティ</li></ul>
+      </div>
+    </div>
+    <div class="onsite">
+      <span class="lbl">現場での立ち上げまで</span>
+      <span class="pill">据付設置</span><span class="arr">→</span>
+      <span class="pill">操作講習</span><span class="arr">→</span>
+      <span class="pill goal">お客様の現場で稼働</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="spec">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">仕様</p>
+      <h2>主な仕様</h2>
+    </div>
+    <div class="grid2">
+      <div class="card static" style="display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#93FFFF,#E8FFFF);">
+        <img src="assets/nejijime_step4_web.jpg" alt="安全架台付き 卓上ロボット式ネジ締ユニット" style="max-height:420px;width:auto;border-radius:12px;">
+      </div>
+      <div class="info-panel">
+        
+        <table class="spec3">
+          <thead><tr><th>項目</th><th>ロボット単体</th><th>設備全体（安全架台付き）</th></tr></thead>
+          <tbody>
+            <tr><th>寸法</th><td>幅560×奥行535×高さ659mm<br><small style="color:var(--sub)">突起部を除く</small></td><td>幅800×奥行800×高さ900mm<br><small style="color:var(--sub)">パトライトを除く</small></td></tr>
+            <tr><th>重量</th><td>36kg〜</td><td>約50kg</td></tr>
+            <tr><th>電源</th><td>AC100〜200V</td><td>AC100〜200V<br><small style="color:var(--sub)">フリー電源対応（ロボット・ネジ締め・PLC）</small></td></tr>
+            <tr><th>消費電力</th><td>200W</td><td>8A以下（AC100V時）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">作業の流れ</p>
+      <h2>QRコードで、誰が・何を・どう締めたかを記録</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-card"><span class="step-num">01</span><div class="icon-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg></div><h4>作業者登録</h4><p>作業者のバーコードまたはQRコードを読み取ります。</p></div>
+      <div class="flow-card"><span class="step-num">02</span><div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg></div><h4>ワーク認識</h4><p>ワークのQRコードを読み取ります。</p></div>
+      <div class="flow-card"><span class="step-num">03</span><div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></div><h4>プログラム自動切換え</h4><p>ワークに合わせたプログラムへ自動で切り換えます。</p></div>
+      <div class="flow-card"><span class="step-num">04</span><div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M14.5 2 22 9.5l-3 3-2-2-6.5 6.5L12 18.5 9.5 21 3 14.5 5.5 12 7 13.5 13.5 7l-2-2z"/></svg></div><h4>ネジ締め</h4><p>トルクを管理しながら、ロボットがネジを締めます。</p></div>
+      <div class="flow-card"><span class="step-num">05</span><div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg></div><h4>ロギング・連携</h4><p>作業記録を残し、お客様のサーバーへ連携します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">導入の流れ</p>
+      <h2>ご相談から立ち上げまで</h2>
+    </div>
+    <div class="info-panel">
+      <table class="terms">
+        <tr><th>STEP 1</th><td><strong>お問い合わせ</strong>：現在のネジ締め作業の内容をお知らせください（初回のご相談は無料です）。</td></tr>
+        <tr><th>STEP 2</th><td><strong>無料の工程診断</strong>：現場を拝見し、自動化できる範囲を確認します。</td></tr>
+        <tr><th>STEP 3</th><td><strong>無償の実機テスト</strong>：お持ちのワークやネジをお預かりして、実機でテストします。</td></tr>
+        <tr><th>STEP 4</th><td><strong>ご提案・お見積り</strong>：テスト結果をもとに、構成とお見積りをご提示します。</td></tr>
+        <tr><th>STEP 5</th><td><strong>設計・製作</strong>：専用治具・安全カバー・システムを設計・製作します。</td></tr>
+        <tr><th>STEP 6</th><td><strong>据付設置・操作講習</strong>：現場へ据え付け、操作講習を行って立ち上げます。</td></tr>
+      </table>
+    </div>
+    <div class="lead-panel">
+      <p>費用の目安：<strong>小さな治具は数十万円から、設備は200万円から</strong>。設計・組立・納品まで、段階的に柔軟に対応します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="icon-ring"><svg viewBox="0 0 24 24" style="fill:none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+    <p class="kicker">Contact</p>
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>オンラインでのお打ち合わせ（約15〜30分）や、お持ちのワーク・ネジをお預かりしての実機テスト（無償）も承っております。</p>
+    <a class="btn" href="contact.html?type=fa">お問い合わせフォームへ</a>
+    <p style="margin-top:18px;font-size:13.5px;opacity:0.85;">メールで直接のお問い合わせ：<a href="mailto:info@rigel-works.com" style="color:inherit;font-weight:700;">info@rigel-works.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL">
+    <p class="foot-links"><a href="privacy.html">個人情報の取扱いについて</a><span class="sep" aria-hidden="true">|</span><a href="https://www.youtube.com/channel/UC_4AD_DsdYIBjEefld77OlQ" target="_blank" rel="noopener noreferrer"><img src="assets/yt_icon_red_digital.png" alt="" width="26" height="22" style="display:inline-block;vertical-align:-6px;margin-right:4px;">YouTube</a></p>
+    <p>&copy; 2026 株式会社RIGEL All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
