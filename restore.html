@@ -239,6 +239,14 @@
   .bulk-alert{ max-width:900px; margin:0 auto 28px; padding:24px 28px; border-left:6px solid #C7461B; background:#FFF4EE; border-radius:14px; }
   .bulk-alert-title{ font-size:20px; font-weight:800; color:#C7461B; margin:0 0 8px; }
   .bulk-alert p{ margin:0; line-height:1.9; }
+  .bulk-solution{ max-width:900px; margin:0 auto 28px; padding:24px 28px; border-left:6px solid var(--main); background:#EEF6F8; border-radius:14px; }
+  .bulk-solution-title{ font-size:18px; font-weight:800; color:var(--dark); margin:0 0 12px; }
+  .bulk-solution ul{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .bulk-solution li{ position:relative; padding-left:22px; line-height:1.85; font-size:14.5px; color:var(--ink); }
+  .bulk-solution li::before{ content:""; position:absolute; left:4px; top:0.72em; width:8px; height:8px; border-radius:50%; background:var(--main); }
+  .bulk-solution li strong{ color:var(--dark); }
+  .bulk-alert-title span, .bulk-solution-title span{ display:inline-block; }
+  @media (max-width:640px){ .bulk-alert, .bulk-solution{ padding:20px 18px; } .bulk-alert-title{ font-size:18px; } .bulk-solution-title{ font-size:16.5px; } }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W1WZV2F36X"></script>
@@ -367,10 +375,18 @@
     </div>
     <div class="bulk-visual"><img src="assets/modeling_bulk_catalog.jpg" alt="参考寸法表つきの2D図面から、型式ごとの3Dモデルを一括で作成するイメージ" width="1120" height="600" loading="lazy"></div>
     <div class="bulk-alert">
-      <p class="bulk-alert-title">2D・3Dデータがない部品は、選ばれません。</p>
-      <p>設計者は、2D・3Dデータがないと、性能が良くても部品選定から除外します。それが、売り上げダウンにつながります。</p>
+      <p class="bulk-alert-title"><span>2D・3Dデータの有無が、</span><span>「選ばれる部品」の</span><span>分かれ目です。</span></p>
+      <p>装置を設計するお客様の多くは、CAD上で部品を配置し、寸法や干渉を確かめながら設計を進めています。そのため、2D・3Dデータが用意されていない部品は、性能や品質が優れていても、設計の段階で候補から外れてしまうことがあります。データがないことが、知らないうちに受注の機会を逃す原因になっているかもしれません。</p>
     </div>
-    <div class="d23-cta"><a class="btn" href="contact.html?type=restore">図面の一括データ化を相談する</a></div>
+    <div class="bulk-solution">
+      <p class="bulk-solution-title"><span>データを用意するだけで、</span><span>設計者に選ばれやすい部品へ。</span></p>
+      <ul>
+        <li><strong>設計者がそのまま使える</strong>：型式ごとの2D・3Dデータを、CADに取り込める汎用形式でお渡しします。</li>
+        <li><strong>カタログやホームページで提供できる</strong>：データを公開・提供することで、設計段階から候補に入りやすくなり、お問い合わせやお見積り依頼のきっかけになります。</li>
+        <li><strong>一括作成で低コスト</strong>：参考寸法表のある共通部品の図面なら、型式ごとのデータをまとめて作成します。</li>
+      </ul>
+    </div>
+    <div class="d23-cta"><a class="btn" href="contact.html?type=restore">自社部品のデータ化を相談する</a></div>
   </div>
 </section>
 
