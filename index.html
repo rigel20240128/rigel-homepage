@@ -266,6 +266,13 @@
   .biz-card h3{ grid-column:1/-1; font-size:16px; font-weight:700; margin-bottom:10px; color:var(--ink); }
   .biz-card p{ grid-column:1/-1; color:var(--sub); font-size:13.5px; margin-bottom:14px; }
   .biz-card .biz-link{ grid-column:1/-1; font-size:12.5px; font-weight:700; color:var(--main); }
+  /* カード内の段（画像・タイトル・説明・リンク）を横一列でそろえる */
+  .biz-card{ grid-template-rows:auto auto 1fr auto; align-content:start; }
+  .biz-card h3, .biz-card p{ align-self:start; }
+  .biz-card .biz-link{ align-self:end; }
+  @supports (grid-template-rows: subgrid){
+    .biz-card{ grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+  }
 
   /* features */
   .features{
@@ -528,6 +535,10 @@ table.company td,
   gtag('js', new Date());
   gtag('config', 'G-W1WZV2F36X');
 </script>
+<style id="biz-card-align">
+/* 事業カードの説明文：文節改行による不揃いをやめ、行を均等に詰める */
+.biz-card p{ word-break:normal; line-break:strict; text-wrap:pretty; }
+</style>
 </head>
 <body>
 
