@@ -246,6 +246,29 @@
   .bulk-solution li::before{ content:""; position:absolute; left:4px; top:0.72em; width:8px; height:8px; border-radius:50%; background:var(--main); }
   .bulk-solution li strong{ color:var(--dark); }
   .bulk-alert-title span, .bulk-solution-title span{ display:inline-block; }
+  .cmp-table{ width:100%; border-collapse:separate; border-spacing:0; margin:18px 0 0; background:#fff; border-radius:12px; overflow:hidden; border:1px solid #F1D3C5; font-size:14.5px; }
+  .cmp-table th, .cmp-table td{ padding:12px 14px; text-align:left; line-height:1.6; border-bottom:1px solid #F3E4DC; }
+  .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td{ border-bottom:none; }
+  .cmp-table thead th{ font-size:13.5px; font-weight:800; }
+  .cmp-table thead th.no{ background:#FBE3D8; color:#A83A14; }
+  .cmp-table thead th.yes{ background:#DCEEF2; color:var(--dark); }
+  .cmp-table tbody th{ width:22%; font-weight:700; color:var(--sub); background:#FFFAF7; white-space:nowrap; }
+  .cmp-table td.no{ background:#FFF4EE; color:#5A3A2E; }
+  .cmp-table td.no strong{ color:#C7461B; }
+  .cmp-table td.yes{ background:#F1F8FA; color:var(--ink); }
+  .cmp-table td.yes strong{ color:var(--main); }
+  .cmp-loss{ margin:18px 0 0 !important; font-size:17px; font-weight:800; color:#C7461B; text-align:center; }
+  .ph2{ display:inline-block; }
+  .bulk-solution-sub{ margin:4px 0 0; font-size:14.5px; color:var(--ink); }
+  .bulk-solution-sub span{ display:inline-block; }
+  .bulk-solution-sub .dot-sep{ margin:0 8px; color:var(--sub); }
+  @media (max-width:640px){
+    .cmp-table{ font-size:13px; } .cmp-table th, .cmp-table td{ padding:10px 8px; } .cmp-table thead th{ font-size:12.5px; }
+    .cmp-loss{ font-size:15.5px; }
+    .cmp-table tbody th{ width:auto; padding:10px 6px; font-size:12px; }
+    #bulk-catalog .d23-cta .btn{ padding:15px 22px; font-size:14.5px; }
+    .bulk-solution-sub .dot-sep{ display:none; } .bulk-solution-sub span{ display:block; }
+  }
   @media (max-width:640px){ .bulk-alert, .bulk-solution{ padding:20px 18px; } .bulk-alert-title{ font-size:18px; } .bulk-solution-title{ font-size:16.5px; } }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -375,16 +398,23 @@
     </div>
     <div class="bulk-visual"><img src="assets/modeling_bulk_catalog.jpg" alt="参考寸法表つきの2D図面から、型式ごとの3Dモデルを一括で作成するイメージ" width="1120" height="600" loading="lazy"></div>
     <div class="bulk-alert">
-      <p class="bulk-alert-title"><span>設計者が部品を探すとき、</span><span>「3Dモデルあり」に</span><span>チェックを入れていることを</span><span>ご存じですか？</span></p>
-      <p>設計者は、必要な性能で部品を検索します。そのとき、ほとんどの設計者が<span style="white-space:nowrap;">「3Dモデルあり」</span>で絞り込んでいます。3Dモデルがない部品は、性能が良くても検索結果に表示されず、候補に入らないまま見落とされてしまいます。</p>
+      <p class="bulk-alert-title"><span>3Dモデルがない部品は、</span><span>検索結果に出てきません。</span></p>
+      <p>ほとんどの設計者は、<span style="white-space:nowrap;">「3Dモデルあり」</span>で絞り込んで部品を探しています。</p>
+      <table class="cmp-table">
+        <thead>
+          <tr><th></th><th class="no"><span class="ph2">3Dモデル</span><span class="ph2">なし</span></th><th class="yes"><span class="ph2">3Dモデル</span><span class="ph2">あり</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>検索</th><td class="no"><span class="ph2">絞り込みで</span><strong class="ph2">除外される</strong></td><td class="yes"><span class="ph2">検索結果に</span><strong class="ph2">表示される</strong></td></tr>
+          <tr><th>設計者</th><td class="no"><span class="ph2">存在に</span><strong class="ph2">気づかない</strong></td><td class="yes"><span class="ph2">CADに</span><strong class="ph2">すぐ</strong><strong class="ph2">取り込める</strong></td></tr>
+          <tr><th>結果</th><td class="no"><span class="ph2">比べられる</span><span class="ph2">前に</span><strong class="ph2">失注</strong></td><td class="yes"><span class="ph2">採用候補に</span><strong class="ph2">入る</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="cmp-loss"><span class="ph2">性能が良くても、</span><span class="ph2">データがないだけで</span><span class="ph2">商談の機会を失っています。</span></p>
     </div>
     <div class="bulk-solution">
       <p class="bulk-solution-title"><span>RIGELが、御社の部品を</span><span>3Dモデル化します。</span></p>
-      <ul>
-        <li>型式ごとの2D・3Dデータを作成</li>
-        <li>カタログやホームページ、部品検索サイトに掲載できる</li>
-        <li>低コストで作成（作成したデータの権利はお客様に帰属します）</li>
-      </ul>
+      <p class="bulk-solution-sub"><span>低コストで作成</span><span class="dot-sep">／</span><span>作成したデータの権利はお客様に帰属します</span></p>
     </div>
     <div class="d23-cta"><a class="btn" href="contact.html?type=restore">自社部品のデータ化を相談する</a></div>
   </div>
