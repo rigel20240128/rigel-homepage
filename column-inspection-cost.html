@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>目視検査の自動化はいくらかかる？費用の内訳と回収の考え方｜株式会社RIGEL</title>
+<meta name="description" content="目視検査を自動化する費用を、レンタル月69,800円から、卓上ロボット搭載の検査装置 約121万円から、設備一式200万〜1,000万円の3段階で紹介。元が取れるかの計算方法も解説します。">
+<link rel="canonical" href="https://rigel-works.com/column-inspection-cost.html">
+<link rel="icon" href="assets/rigel-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --main:#026881; --dark:#014B5D; --deep:#052E38; --light:#74ACBA; --bg:#F7F6F3;
+    --ink:#17181A; --sub:#6B6E73; --border:#E3E1DB; --accent:#E8622C;
+    --edu:#2F80ED; --edu-dark:#1B5FC4;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:"Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; font-weight:400; overflow-x:hidden; }
+  a{ color:inherit; } img{ max-width:100%; display:block; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; position:relative; }
+  svg{ display:block; } .ic{ width:26px; height:26px; }
+
+  header{ position:sticky; top:0; z-index:100; background:rgba(247,246,243,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .header-row{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand{ display:flex; align-items:center; }
+  .brand img.logo-mark{ height:28px; width:auto; }
+
+  nav.main-nav{ display:flex; align-items:center; gap:4px; }
+  .nav-tab{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:8px 13px; border-radius:12px; text-decoration:none; color:var(--sub);
+    font-size:10.5px; font-weight:600; min-width:60px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-tab svg{ width:19px; height:19px; fill:var(--edu); }
+  .nav-tab:hover{ background:#F2F7FC; color:var(--ink); }
+  .nav-tab.active{ background:#EEF4FC; color:var(--edu); }
+  .nav-sep{ width:1px; height:26px; background:var(--border); margin:0 6px; }
+  nav.main-nav a.plain{ font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; padding:6px 4px; }
+  nav.main-nav a.plain:hover{ color:var(--main); }
+  nav.main-nav a.nav-cta{
+    background:var(--main); color:#fff; padding:10px 20px; border-radius:999px;
+    font-weight:700; font-size:14px; text-decoration:none; margin-left:4px;
+  }
+  nav.main-nav a.nav-cta:hover{ background:var(--dark); }
+
+  .tab-scroll{ display:none; }
+
+  @media (max-width:1000px){
+    nav.main-nav .nav-tab, nav.main-nav .nav-sep{ display:none; }
+    .tab-scroll{
+      display:flex; gap:8px; overflow-x:auto; padding:10px 20px 12px;
+      border-top:1px solid var(--border); -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    }
+    .tab-scroll::-webkit-scrollbar{ display:none; }
+    .tab-chip{
+      flex-shrink:0; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px;
+      background:#F2F7FC; color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:600; white-space:nowrap;
+    }
+    .tab-chip svg{ width:15px; height:15px; fill:var(--edu); }
+    .tab-chip.active{ background:var(--edu); color:#fff; }
+    .tab-chip.active svg{ fill:#fff; }
+  }
+  @media (max-width:520px){
+    nav.main-nav a.plain{ display:none; }
+    nav.main-nav a.nav-cta{ padding:8px 14px; font-size:12px; }
+  }
+
+  .hero{
+    position:relative; min-height:auto; display:flex; align-items:center; padding:88px 0 72px;
+    background:var(--bg); color:var(--ink); overflow:hidden;
+  }
+  .hero::before{ display:none; }
+  .hero .wrap{ position:relative; z-index:2; display:grid; grid-template-columns:1fr auto; align-items:stretch; gap:40px; }
+  @media (max-width:900px){ .hero .wrap{ grid-template-columns:1fr; } .hero-visual{ order:-1; margin-bottom:8px; } }
+  .hero-visual{ position:relative; z-index:1; height:100%; max-width:min(560px, 48vw); display:flex; }
+  .hero-visual .card{ height:100%; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:28px; box-shadow:0 18px 32px rgba(2,20,26,0.10); border:1px solid var(--border); padding:16px; }
+  .hero-visual .card img{ height:100%; width:auto; max-width:100%; object-fit:contain; border-radius:14px; }
+  .hero-copy-text{ min-height:374px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; background:#EEF4FC; padding:8px 16px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:0.08em; margin-bottom:24px; color:var(--dark); }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .hero .tagline{ font-size:13px; font-weight:700; letter-spacing:0.2em; color:var(--main); text-transform:uppercase; margin-bottom:14px; }
+  .hero h1{ font-size:clamp(26px, 3.6vw, 40px); font-weight:900; color:var(--dark); margin:0 0 18px; line-height:1.5; }
+  .hero .sub{ font-size:16px; font-weight:500; color:var(--ink); opacity:0.9; margin-bottom:14px; }
+  .hero p.lead{ font-size:15.5px; color:var(--sub); max-width:520px; margin:0 0 36px; }
+  .hero-copy{ position:relative; z-index:2; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:16px 34px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:15px; border-radius:999px; border:1.5px solid var(--accent); box-shadow:0 12px 26px rgba(232,98,44,0.30); transition:transform .15s ease, box-shadow .15s ease; }
+  .btn:hover{ background:#d1551f; border-color:#d1551f; transform:translateY(-2px); }
+
+  section{ padding:96px 0; position:relative; }
+  section.alt{ background:#fff; }
+  .kicker{ font-size:12.5px; font-weight:700; letter-spacing:0.16em; color:var(--edu); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:9px; justify-content:center; }
+  .kicker::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; border-radius:2px; }
+  h2{ font-size:clamp(24px, 3vw, 32px); font-weight:900; color:var(--dark); margin-bottom:20px; text-align:center; }
+  .section-head{ text-align:center; max-width:680px; margin:0 auto 56px; }
+  .section-head p{ color:var(--sub); font-size:15px; }
+
+  .reasons{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:760px){ .reasons{ grid-template-columns:1fr; } }
+  .reason{ background:#fff; border:1px solid var(--border); border-radius:20px; padding:30px 26px; box-shadow:0 10px 22px rgba(2,20,26,0.05); transition:transform .22s ease, box-shadow .22s ease; }
+  .reason:hover{ transform:translateY(-5px); box-shadow:0 20px 34px rgba(2,20,26,0.10); }
+  .reason .icon-ring{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg, var(--edu), var(--edu-dark)); margin-bottom:16px; box-shadow:0 8px 16px rgba(47,128,237,0.28); }
+  .reason .icon-ring svg{ width:22px; height:22px; fill:#fff; }
+  .reason h4{ font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .reason p{ font-size:13.5px; color:var(--sub); }
+
+  .roadmap{ margin-top:48px; display:flex; align-items:center; gap:0; }
+  @media (max-width:700px){ .roadmap{ flex-direction:column; align-items:stretch; } }
+  .road-step{ flex:1; background:#fff; border:1px solid var(--border); border-radius:18px; padding:22px; text-align:center; box-shadow:0 10px 22px rgba(2,20,26,0.05); }
+  .road-step.now{ border-color:var(--edu); box-shadow:0 14px 26px rgba(47,128,237,0.14); }
+  .road-step .tag{ font-size:11px; font-weight:700; color:var(--edu); letter-spacing:0.06em; margin-bottom:8px; }
+  .road-step p{ font-size:13.5px; color:var(--sub); }
+  .road-arrow{ padding:0 18px; color:var(--border); font-size:22px; font-weight:900; }
+  @media (max-width:700px){ .road-arrow{ text-align:center; padding:8px 0; } }
+
+  .note-panel{ margin-top:40px; background:#F2F7FC; border:1px solid var(--border); border-radius:18px; padding:24px 28px; font-size:13px; color:var(--sub); text-align:center; }
+  .note-panel strong{ color:var(--ink); }
+
+  /* ご依頼から納品までの流れ（スイムレーン図） */
+  .lane-head{ display:grid; grid-template-columns:1fr 72px 1fr; gap:0; margin-bottom:18px; }
+  .lane-label{ display:flex; align-items:center; gap:9px; font-size:13.5px; font-weight:700; padding:10px 18px; border-radius:999px; }
+  .lane-label.user{ justify-content:flex-end; background:#FBEDE6; color:#A8431A; }
+  .lane-label.rigel{ justify-content:flex-start; background:#EEF4FC; color:var(--edu-dark); }
+  .lane-label .lane-dot{ width:8px; height:8px; border-radius:50%; }
+  .lane-label.user .lane-dot{ background:var(--accent); }
+  .lane-label.rigel .lane-dot{ background:var(--edu); }
+
+  .swim{ position:relative; }
+  .swim::before{
+    content:""; position:absolute; left:50%; top:0; bottom:0; width:2px;
+    background:linear-gradient(180deg, var(--accent) 0%, var(--edu) 100%);
+    transform:translateX(-50%); opacity:0.35;
+  }
+  .swim-row{ display:grid; grid-template-columns:1fr 72px 1fr; align-items:center; margin-bottom:16px; }
+  .swim-row.last{ margin-bottom:0; }
+
+  .swim-node{
+    position:relative; z-index:1; justify-self:center;
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:var(--accent); color:#fff; font-weight:900; font-size:14px;
+    box-shadow:0 0 0 5px var(--bg);
+  }
+  .swim-node.rigel{ background:var(--edu); }
+  .swim-node.milestone{ box-shadow:0 0 0 5px var(--bg), 0 0 0 8px rgba(232,98,44,0.22); }
+
+  .swim-card{
+    position:relative; background:#fff; border:1px solid var(--border); border-radius:16px;
+    padding:18px 22px; box-shadow:0 8px 18px rgba(2,20,26,0.05);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .swim-card:hover{ transform:translateY(-3px); box-shadow:0 16px 28px rgba(2,20,26,0.10); }
+  .swim-card.user{ margin-right:22px; text-align:right; border-left:4px solid var(--accent); }
+  .swim-card.rigel{ margin-left:22px; border-left:4px solid var(--edu); }
+  .swim-card h4{ font-size:15px; font-weight:700; color:var(--dark); margin-bottom:5px; }
+  .swim-card p{ font-size:13px; color:var(--sub); }
+  .swim-card .swim-note{ display:inline-block; margin-top:8px; font-size:11.5px; font-weight:700; color:var(--accent); background:#FBEDE6; padding:3px 10px; border-radius:999px; }
+  .swim-card.milestone{ background:linear-gradient(150deg,#fff,#FFF6F1); }
+
+  /* 矢印（カードから中心線へ） */
+  .swim-card::after{
+    content:""; position:absolute; top:50%; width:0; height:0;
+    border-top:7px solid transparent; border-bottom:7px solid transparent;
+    transform:translateY(-50%);
+  }
+  .swim-card.user::after{ right:-9px; border-left:9px solid #fff; }
+  .swim-card.rigel::after{ left:-9px; border-right:9px solid #fff; }
+
+  @media (max-width:760px){
+    .lane-head{ display:none; }
+    .swim::before{ left:19px; }
+    .swim-row{ grid-template-columns:38px 1fr; gap:14px; }
+    .swim-row > div:empty{ display:none; }
+    .swim-node{ grid-column:1; justify-self:start; }
+    .swim-card{ grid-column:2; margin:0 !important; text-align:left !important; }
+    .swim-card::after{ display:none; }
+  }
+
+  .contact{
+    position:relative; overflow:hidden;
+    background: radial-gradient(ellipse 700px 420px at 85% 0%, rgba(80,150,237,0.22), transparent 60%), linear-gradient(160deg, var(--deep), var(--dark) 70%);
+    color:#fff; text-align:center;
+  }
+  .contact .wrap{ position:relative; z-index:1; }
+  .contact .icon-ring{ width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
+  .contact .icon-ring svg{ width:26px; height:26px; }
+  .contact .kicker{ color:#9FC3F5; } .contact .kicker::before{ display:none; }
+  .contact h2{ color:#fff; }
+  .contact p{ color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto 32px; font-size:15px; }
+  .contact .btn{ background:#fff; color:var(--dark); border-color:#fff; box-shadow:0 14px 28px rgba(1,25,32,0.30); }
+  .contact .btn:hover{ background:var(--light); color:#fff; border-color:var(--light); }
+
+  footer{ padding:44px 0; text-align:center; background:#fff; border-top:1px solid var(--border); }
+  footer img.logo-mark{ height:22px; width:auto; margin:0 auto 16px; opacity:0.85; }
+  footer p{ font-size:12.5px; color:var(--sub); }
+  footer .foot-links{ margin-bottom:10px; }
+  footer .foot-links a{ color:var(--sub); text-decoration:none; }
+  footer .foot-links a:hover{ color:var(--main); text-decoration:underline; }
+  footer .foot-links .sep{ margin:0 10px; color:var(--border); }
+
+  /* 追加：価格・FAQ・記事 */
+  .btn.outline{ background:transparent; color:var(--dark); border:1.5px solid var(--border); margin-left:12px; box-shadow:none; }
+  .btn.outline:hover{ background:#F2F7FC; border-color:var(--main); }
+  @media (max-width:520px){ .btn.outline{ margin:12px 0 0; } }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:760px){ .grid2{ grid-template-columns:1fr; } }
+  .info-panel{ background:#fff; border:1px solid var(--border); border-radius:22px; padding:32px; box-shadow:0 10px 22px rgba(2,20,26,0.05); }
+  @media (max-width:520px){ .info-panel{ padding:24px 20px; } }
+  .info-panel h3{ font-size:15.5px; font-weight:700; margin-bottom:12px; color:var(--dark); }
+  .info-panel p{ font-size:14px; color:var(--sub); }
+  .info-panel p strong{ color:var(--dark); }
+  .info-panel a, .article a.in{ color:var(--main); font-weight:700; }
+  .reason p.price-big{ font-size:26px; font-weight:900; color:var(--dark); margin-bottom:8px; line-height:1.4; }
+  .price-big small{ font-size:13px; font-weight:500; color:var(--sub); }
+  table.terms{ width:100%; border-collapse:collapse; }
+  table.terms th, table.terms td{ text-align:left; padding:12px 0; border-bottom:1px solid var(--border); font-size:14px; vertical-align:top; }
+  table.terms tr:last-child th, table.terms tr:last-child td{ border-bottom:none; }
+  table.terms th{ width:40%; padding-right:16px; color:var(--sub); font-weight:500; }
+
+  .article{ max-width:760px; margin:0 auto; padding:0 24px; }
+  .article .crumb{ font-size:12.5px; color:var(--sub); margin-bottom:22px; }
+  .article h1{ font-size:clamp(24px,3.4vw,34px); font-weight:900; color:var(--dark); line-height:1.5; margin-bottom:12px; }
+  .article .date{ font-size:12.5px; color:var(--sub); margin-bottom:28px; }
+  .article h2{ text-align:left; font-size:21px; margin:52px 0 16px; padding-left:14px; border-left:4px solid var(--edu); }
+  .article p{ font-size:15.5px; margin-bottom:16px; }
+  .article ul, .article ol{ margin:0 0 18px 1.4em; font-size:15.5px; } .article li{ margin-bottom:8px; }
+  .article .answer{ background:#EEF4FC; border-radius:18px; padding:24px 26px; } .article .answer p:last-child{ margin:0; }
+  .article .info-panel{ margin:18px 0; } .article .note{ font-size:13px; color:var(--sub); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "目視検査の自動化はいくらかかる？費用の内訳と回収の考え方",
+ "description": "目視検査を自動化する費用を、レンタル月69,800円から、卓上ロボット搭載の検査装置 約121万円から、設備一式200万〜1,000万円の3段階で紹介。元が取れるかの計算方法も解説します。",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://rigel-works.com/column-inspection-cost.html",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://rigel-works.com/#organization",
+  "name": "株式会社RIGEL"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://rigel-works.com/#organization",
+  "name": "株式会社RIGEL"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "どんな部品でも自動で検査できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "部品の形や材質、不良の種類によります。まず実物でカメラに写るかを確認します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "導入までの期間はどのくらいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "卓上ロボット搭載の検査装置は、ご注文から1〜1.5か月が目安です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "品種が変わっても使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "プログラムの変更により、品種の切り替えに対応できます。"
+   }
+  }
+ ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1WZV2F36X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1WZV2F36X');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL"></a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>
+        <span>ホーム</span>
+      </a>
+      <a href="fa.html" class="nav-tab active">
+        <svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>
+        <span>FA設備</span>
+      </a>
+      <a href="rpv200.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>
+        <span>画像処理システム</span>
+      </a>
+      <a href="jig.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>
+        <span>3D治具設計</span>
+      </a>
+      <a href="restore.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>
+        <span>3Dモデリング</span>
+      </a>
+      <a href="kominka.html" class="nav-tab">
+        <svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>
+        <span>古民家スペース</span>
+      </a>
+      <a href="food.html" class="nav-tab">
+        <svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>
+        <span>飲食業界向け</span>
+      </a>
+      <span class="nav-sep"></span>
+      <a href="index.html#company" class="plain">会社概要</a>
+      <a class="nav-cta" href="contact.html?type=fa">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="tab-scroll">
+    <a href="index.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/></svg>ホーム</a>
+    <a href="fa.html" class="tab-chip active"><svg viewBox="0 -960 960 960"><path d="M80-80v-481l280-119v80l200-81v121h320v480H80Zm370-160h60v-160h-60v160Zm-160 0h60v-160h-60v160Zm320 0h60v-160h-60v160Zm265-360H705l35-280h100l35 280Z"/></svg>FA設備</a>
+    <a href="rpv200.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Z"/></svg>画像処理システム</a>
+    <a href="jig.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M448-167 228-296q-13.77-8.29-21.39-22.23Q199-332.17 199-348v-257q0-15.83 7.61-29.77Q214.23-648.71 228-657l221-131q14-8 31-8t31 8l221 131q13.78 8.29 21.39 22.23Q761-620.83 761-605v257q0 15.83-7.87 29.77Q745.25-304.29 731-296L508-167q-14.33 8-30.16 8-15.84 0-29.84-8ZM80-691v-129q0-24.75 17.63-42.38Q115.25-880 140-880h129v60H140v129H80ZM269-80H140q-24.75 0-42.37-17.63Q80-115.25 80-140v-129h60v129h129v60Zm422 0v-60h129v-129h60v129q0 24.75-17.62 42.37Q844.75-80 820-80H691Zm129-611v-129H691v-60h129q24.75 0 42.38 17.62Q880-844.75 880-820v129h-60Zm-530 67-30 18v37l190 109v224l30 18 30-18v-224l191-109v-37l-31-18-190 110-190-110Z"/></svg>3D治具設計</a>
+    <a href="restore.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M480-120q-33 0-56.5-23.5T400-200v-40q-32-12-56-33t-40-49l-38 14q-31 11-62.5-1T156-351l-40-69q-16-28-9.5-60t32.5-52l32-25q-2-9-2-17.5v-19.5l-32-25q-26-20-32.5-52t9.5-60l40-69q16-28 47.5-40t62.5 1l38 14q16-28 40-49t56-33v-40q0-33 23.5-56.5T480-840q33 0 56.5 23.5T560-760v40q32 12 56 33t40 49l38-14q31-11 62.5 1t47.5 40l40 69q16 28 9.5 60t-32.5 52l-32 25q2 9 2 17.5v19.5l32 25q26 20 32.5 52t-9.5 60l-40 69q-16 28-47.5 40t-62.5-1l-38-14q-16 28-40 49t-56 33v40q0 33-23.5 56.5T480-120Zm0-260q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>3Dモデリング</a>
+    <a href="kominka.html" class="tab-chip"><svg viewBox="0 0 24 24"><path d="M12 2.8 1.2 11.6h21.6L12 2.8z"/><rect x="10.4" y="1.9" width="3.2" height="1.7" rx="0.7"/><rect x="5.2" y="12.7" width="3.6" height="6"/><rect x="10.2" y="12.7" width="3.6" height="6"/><rect x="15.2" y="12.7" width="3.6" height="6"/><rect x="3.2" y="19.3" width="17.6" height="1.8" rx="0.7"/></svg>古民家スペース</a>
+    <a href="food.html" class="tab-chip"><svg viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></svg>飲食業界向け</a>
+  </div>
+</header>
+
+<section>
+<article class="article">
+<p class="crumb"><a href="index.html">ホーム</a> ／ <a href="fa.html">FA設備</a> ／ 工場のお困りごと</p>
+<h1>目視検査の自動化は、<br>いくらかかるのか</h1>
+<p class="date">2026年12月25日　株式会社RIGEL</p>
+<div class="answer"><p><strong>当社の場合、レンタルなら月69,800円から、卓上ロボットを使った検査装置なら約121万円からです。</strong></p><p>専用の治具や搬送まで含めた設備一式は、200万〜1,000万円が目安です（いずれも税別）。</p></div>
+<h2>3つの方法と費用</h2>
+<div class="info-panel"><table class="terms">
+<tr><th>1個ずつ検査する固定式<br>（RPV200・レンタル）</th><td><strong>月69,800円から</strong><br>作業者が部品を1個ずつ入れ、ボタンを押して判定します。まず試したい場合に向きます。</td></tr>
+<tr><th>トレイでまとめて検査<br>（卓上ロボット搭載）</th><td><strong>本体セット998,000円</strong><br>並べた部品をロボットが順番に検査します。リユース品を使い、費用を抑えています。</td></tr>
+<tr><th>設備一式</th><td><strong>200万〜1,000万円</strong><br>専用治具、安全カバー、搬送などを工程に合わせて設計します。</td></tr></table></div>
+<h2>本体価格のほかにかかる費用</h2>
+<p>見積書では、本体以外の費用も確認してください。卓上ロボット搭載の検査装置を例にすると、次のとおりです。</p>
+<div class="info-panel"><table class="terms">
+<tr><th>本体セット</th><td>998,000円</td></tr><tr><th>検査プログラムの作成</th><td>100,000円から</td></tr><tr><th>据付・操作講習</th><td>100,000円から（交通費は実費）</td></tr><tr><th>送料</th><td>10,000円</td></tr><tr><th><strong>合計</strong></th><td><strong>1,208,000円から（税別）</strong></td></tr></table></div>
+<h2>元が取れるかを計算する</h2>
+<p>次の式で、おおよその回収期間がわかります。</p>
+<div class="info-panel"><p><strong>回収期間（か月）＝ 導入費用 ÷ 1か月に減らせる検査の人件費</strong></p></div>
+<p>たとえば、作業者1名が1日8時間、目視検査だけをしている場合です。作業者の人件費を1時間1,800円、稼働を月20日とすると、検査にかかる人件費は月288,000円です。この作業をすべてなくせれば、1,208,000円の導入費用は<strong>約4〜5か月</strong>で回収できる計算になります。</p>
+<p class="note">計算例です。御社の実際の数字に置き換えてください。部品を並べる作業などが残る場合は、その時間を差し引いて計算します。たとえば減らせる時間が1日4時間なら、約8〜9か月になります。</p>
+<h2>自動化しないほうがよい場合</h2>
+<ul><li>検査の量が少なく、減らせる時間がわずかな場合</li><li>良品と不良品の境目が、人によって違うまま決まっていない場合</li><li>カメラで見ても違いが写らない場合</li></ul>
+<p>写るかどうかは、実物で試すのが確実です。当社では、サンプルの部品をお送りいただければ、認識できるかを無料でテストします。</p>
+<p><a class="in" href="inspection-robot.html">卓上ロボット搭載の画像検査装置を見る →</a></p>
+<h2>よくあるご質問</h2>
+      <div class="info-panel"><h3>Q. どんな部品でも自動で検査できますか？</h3><p>A. 部品の形や材質、不良の種類によります。まず実物でカメラに写るかを確認します。</p></div>
+      <div class="info-panel"><h3>Q. 導入までの期間はどのくらいですか？</h3><p>A. 卓上ロボット搭載の検査装置は、ご注文から1〜1.5か月が目安です。</p></div>
+      <div class="info-panel"><h3>Q. 品種が変わっても使えますか？</h3><p>A. プログラムの変更により、品種の切り替えに対応できます。</p></div>
+</article>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="icon-ring"><svg viewBox="0 0 24 24" style="fill:none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+    <p class="kicker">Contact</p>
+    <h2>その部品、カメラで判別できるか試しませんか</h2>
+    <p>サンプルの部品をお送りいただければ、認識できるかどうかを無料でテストします。</p>
+    <a class="btn" href="contact.html?type=rpv200">お問い合わせフォームへ</a>
+    <p style="margin-top:18px;font-size:13.5px;opacity:0.85;">メールで直接のお問い合わせ：<a href="mailto:info@rigel-works.com" style="color:inherit;font-weight:700;">info@rigel-works.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-mark" src="assets/rigel-logo.png" alt="RIGEL">
+    <p class="foot-links"><a href="privacy.html">個人情報の取扱いについて</a><span class="sep" aria-hidden="true">|</span><a href="https://www.youtube.com/channel/UC_4AD_DsdYIBjEefld77OlQ" target="_blank" rel="noopener noreferrer"><img src="assets/yt_icon_red_digital.png" alt="" width="26" height="22" style="display:inline-block;vertical-align:-6px;margin-right:4px;">YouTube</a></p>
+    <p>&copy; 2026 株式会社RIGEL All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
