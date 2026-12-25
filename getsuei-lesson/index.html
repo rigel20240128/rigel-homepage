@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月英 小籠包レッスン 空き状況</title>
+<meta name="description" content="月英 Getsu ei 台湾小籠包レッスンの空き状況。川越 シェアキッチン hibi。">
+<meta name="theme-color" content="#FAF4E8">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF4E8;--ink:#2b241c;--sub:#6f6048;--gold:#BFA06A;--deep:#7d6637;--line:#e6dac2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.6 "Libre Baskerville","Shippori Mincho B1","Hiragino Mincho ProN",serif;padding:24px 16px 48px}
+main{max-width:520px;margin:auto}
+.logo{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--gold);font-size:26px}.logo img{height:54px}
+h1{font-size:22px;font-weight:700;text-align:center;letter-spacing:.08em;margin:18px 0 4px}
+.sub{text-align:center;color:var(--sub);font-size:14px}
+nav{display:flex;align-items:center;justify-content:space-between;border-block:1px solid var(--gold);margin-top:20px;padding:4px 0}
+nav b{font-size:19px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav button{min-width:72px;min-height:44px;color:var(--deep)}nav button:disabled{opacity:.3;cursor:default}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:13px;color:var(--sub);padding:10px 0}
+td,tbody th{border-bottom:1px solid var(--line);text-align:center;padding:6px 4px}
+tbody th{font-size:17px;color:var(--ink)}
+td button,td span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;line-height:1.25;border-radius:8px;font-size:12px}
+td i{font-style:normal;font-size:22px}
+td button{background:#fffdf7;border:1px solid var(--gold);color:var(--deep)}
+td span{color:#8b7f6d}
+.key{font-size:13px;color:var(--sub);margin-top:14px}
+#msg{text-align:center;padding:28px 0}
+a.line{display:block;text-align:center;background:var(--deep);color:#fff;text-decoration:none;border-radius:8px;padding:14px;margin-top:22px}
+footer{margin-top:22px;font-size:14px;color:var(--sub);text-align:center}
+dialog{margin:auto;border:1px solid var(--gold);border-radius:12px;background:var(--bg);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px));text-align:center}
+dialog::backdrop{background:rgba(43,36,28,.5)}
+dialog p{margin-top:8px;font-size:15px}dialog strong{font-size:20px}
+dialog button{min-height:44px;margin-top:8px;color:var(--sub)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+</style></head><body><main>
+<div class="logo"><img src="logo.png" alt="月英"><span>Getsu ei</span></div>
+<h1>小籠包レッスン 空き状況</h1>
+<p class="sub">金曜日・土曜日　各回 最大6名</p>
+<nav><button id="prev">前の月</button><b id="mon" aria-live="polite"></b><button id="next">次の月</button></nav>
+<div id="cal"><p id="msg">読み込み中です</p></div>
+<p class="key">◯ 空き（貸切もできます）　△ 残席あり（貸切はできません）　× 満席　－ 休み</p>
+<a class="line" href="https://lin.ee/zkLrHjl">LINEで予約・相談する</a>
+<footer>川越 シェアキッチン hibi<br>川越市連雀町27-1</footer>
+</main>
+<dialog id="dlg"><strong id="slot"></strong><p id="kind"></p><p>ご希望の日時をLINEでお送りください。</p>
+<a class="line" id="go" href="https://lin.ee/zkLrHjl">日時をコピーしてLINEを開く</a><button id="close">閉じる</button></dialog>
+<script>
+// 空き状況はこのスプレッドシートから読む（書き換えるのはシートだけでよい）
+const SHEET='1EYI36THKHM0hs5jiTWDY-0ajpDiqL5CVqqsHuXeQC5k',GID='27947071';
+const $=id=>document.getElementById(id);
+const MARK={'空き':['◯','空き'],'残席あり':['△','残席あり'],'満席':['×','満席'],'休み':['－','休み']};
+let rows=[],heads=['10:00〜13:00','14:00〜17:00'],month=null,loaded=false;
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
+const months=()=>[...new Set(rows.map(r=>r.d.slice(0,7)))];
+function day(v){ // gvizの日付は Date(2027,0,8)（月は0始まり）
+  const m=/^Date\((\d+),(\d+),(\d+)/.exec(v||'');
+  if(m)return `${m[1]}-${String(+m[2]+1).padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  const s=/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/.exec(v||'');
+  return s?`${s[1]}-${s[2].padStart(2,'0')}-${s[3].padStart(2,'0')}`:null;
+}
+window.onSheet=res=>{
+  if(!res||res.status==='error'||!res.table)return fail();
+  const t=today(),val=c=>c&&c.v!=null?String(c.v).trim():'';
+  rows=res.table.rows.map(r=>({d:day(val(r.c[0])),s:[val(r.c[2]),val(r.c[3])]})).filter(r=>r.d&&r.d>=t).sort((a,b)=>a.d<b.d?-1:1);
+  loaded=true;const ms=months();if(!ms.includes(month))month=ms[0]||null;draw();
+};
+function fail(){if(loaded)return;$('cal').innerHTML='<p id="msg">空き状況を表示できませんでした。<br>LINEでお問い合わせください。</p>';}
+function draw(){
+  const ms=months(),i=ms.indexOf(month);
+  $('prev').disabled=i<=0;$('next').disabled=i<0||i>=ms.length-1;
+  if(!month){$('mon').textContent='';$('cal').innerHTML='<p id="msg">次の日程は準備中です。</p>';return;}
+  const [y,m]=month.split('-');$('mon').textContent=`${y}年${+m}月`;
+  const tb=document.createElement('table');
+  tb.innerHTML=`<thead><tr><th scope="col">日にち</th>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>`;
+  const b=tb.createTBody();
+  for(const r of rows.filter(r=>r.d.startsWith(month))){
+    const w='日月火水木金土'[new Date(r.d+'T00:00:00Z').getUTCDay()],label=`${+m}月${+r.d.slice(8)}日（${w}）`;
+    const tr=b.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=`${+r.d.slice(8)}日（${w}）`;tr.append(th);
+    r.s.forEach((s,k)=>{
+      const [sym,txt]=MARK[s]||['－','準備中'],open=s==='空き'||s==='残席あり';
+      const e=document.createElement(open?'button':'span');
+      e.innerHTML=`<i aria-hidden="true">${sym}</i>${txt}`;
+      if(open){e.setAttribute('aria-label',`${label} ${heads[k]} ${txt}`);e.onclick=()=>ask(`${label} ${heads[k]}`,s);}
+      tr.insertCell().append(e);
+    });
+  }
+  $('cal').replaceChildren(tb);
+}
+function ask(slot,s){
+  $('slot').textContent=slot;$('kind').textContent=s==='空き'?'通常レッスン・貸切のどちらも受付中':'通常レッスンのみ受付中';
+  $('go').onclick=()=>{try{navigator.clipboard.writeText(`小籠包レッスン希望：${slot}`).catch(()=>{});}catch(e){}};
+  $('dlg').showModal();
+}
+function load(){
+  const s=document.createElement('script');
+  s.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?gid=${GID}&headers=1&tqx=responseHandler:onSheet&_=${Date.now()}`;
+  s.onerror=fail;s.onload=()=>{s.remove();if(!loaded)fail();};document.head.append(s);
+}
+$('prev').onclick=()=>{const m=months();month=m[m.indexOf(month)-1];draw();};
+$('next').onclick=()=>{const m=months();month=m[m.indexOf(month)+1];draw();};
+$('close').onclick=()=>$('dlg').close();
+load();setInterval(()=>{if(!document.hidden)load();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+</script></body></html>
